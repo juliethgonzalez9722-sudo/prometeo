@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informes · Plataforma Prometeo</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+.inf{--emp:var(--oc);--emp2:var(--oc2);height:100%;display:flex;flex-direction:column;gap:14px}
+.inf-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;flex:none}
+.inf-cab h1{font-size:clamp(32px,2.6vw,46px)}
+.inf-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inf-meta .chip,.inf-meta .ejemplo{font-size:15px}
+.inf-grid{flex:1;min-height:0;display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px}
+
+/* ---------- configuración ---------- */
+.conf{display:flex;flex-direction:column;gap:14px;padding:16px;overflow-y:auto}
+.pest{display:grid;gap:8px}
+.pest button{--c:var(--oc);display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 12px 6px 6px;border-radius:12px;border:2px solid var(--line);background:var(--c1);font-weight:700;font-size:17px;color:var(--ink);text-align:left}
+.pest button[data-k=cuality]{--c:var(--cu)}.pest button[data-k=ahdo]{--c:var(--ah)}
+.pest .lg{width:62px;height:40px;border-radius:8px;background:#fff;display:grid;place-items:center;flex:none;padding:3px 5px}
+.pest img{max-height:100%;max-width:100%;object-fit:contain}
+.pest button small{display:block;font-size:15px;font-weight:500;color:var(--ink2)}
+.pest button:hover{border-color:var(--c)}
+.pest button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.pest button[aria-selected=true] small{color:rgba(255,255,255,.85)}
+.tipos{display:grid;gap:6px;border:0;margin:0;padding:0}
+.tipos legend{font-weight:600;font-size:15px;color:var(--ink2);margin-bottom:6px;padding:0}
+.tipo{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--c1);cursor:pointer;font-size:16px;font-weight:600;line-height:1.25}
+.tipo input{margin:0;width:18px;height:18px;flex:none;accent-color:var(--emp)}
+.tipo:has(input:checked){border-color:var(--emp);background:color-mix(in srgb,var(--emp) 8%,#fff)}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.filtros label{display:grid;gap:4px;font-size:15px;font-weight:600;color:var(--ink2)}
+.filtros select{height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--c1);padding:0 8px;font-size:16px;color:var(--ink)}
+.conf .boton{width:100%;justify-content:center;height:54px;font-size:18px;margin-top:auto;flex:none}
+.conf .boton svg{width:22px;height:22px}
+
+/* ---------- vista previa ---------- */
+.vista{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.vista-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--c7);flex:none}
+.vista-barra strong{font:700 22px/1.1 var(--disp);margin-right:auto}
+.vista-barra .boton{height:42px;padding:0 14px;font-size:15px}
+.vista-barra .boton svg{width:18px;height:18px}
+.vista-barra .boton:disabled{opacity:.6;cursor:not-allowed}
+.vista-barra .demo{font-size:15px;color:var(--ink2)}
+.lienzo{flex:1;min-height:0;overflow-y:auto;padding:clamp(12px,1.6vw,24px);background:repeating-linear-gradient(135deg,#fbf3dc 0 14px,#f8eed2 14px 28px);position:relative}
+.generando{height:100%;min-height:320px;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--ink2)}
+.generando ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.generando li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:17px;opacity:.4;transition:opacity .25s}
+.generando li.ok{opacity:1}
+.generando li svg{width:22px;height:22px;color:var(--emp)}
+.progreso{width:min(320px,70vw);height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.progreso i{display:block;height:100%;width:0;background:var(--emp);transition:width .3s linear}
+.aviso-viejo{position:sticky;top:0;z-index:2;margin:0 auto 12px;max-width:900px;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--c6);font-size:16px;font-weight:600}
+
+/* hoja del informe */
+.hoja{max-width:1000px;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 18px 40px -18px rgba(43,29,14,.45);padding:clamp(16px,2vw,30px);display:grid;gap:18px}
+.vieja .hoja{opacity:.45}
+.hoja > *{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease;transition-delay:calc(var(--i,0) * 130ms)}
+.listo .hoja > *{opacity:1;transform:none}
+.portada{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding-bottom:14px;border-bottom:4px solid var(--emp)}
+.portada img{width:auto;height:52px;max-width:120px;object-fit:contain}
+.portada h2{font-size:clamp(28px,2.2vw,36px);color:var(--emp)}
+.portada .datos-p{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;color:var(--ink2);margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--emp) 7%,#fff);border-left:4px solid var(--emp)}
+.kpi b{display:block;font:700 clamp(32px,2.4vw,42px)/1 var(--disp);color:var(--emp)}
+.kpi span{display:block;font-size:15px;color:var(--ink);margin-top:4px;line-height:1.3}
+.graficas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.graf{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px;align-content:start}
+.graf.ancha{grid-column:1/-1}
+.graf h3{font:700 20px/1.15 var(--disp)}
+.graf .meta{font-size:15px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.graf .meta i{width:14px;height:14px;border-radius:3px;background:var(--emp);flex:none}
+.bh{display:grid;gap:6px}
+.bh .f{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;font-size:15px}
+.graf.ancha .bh .f{grid-template-columns:140px 1fr auto}
+.bh .f.res{font-weight:700}
+.bh .f .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bh .t{height:13px;border-radius:6px;background:#f2ecdf;overflow:hidden}
+.bh .t i{display:block;height:100%;border-radius:6px;background:color-mix(in srgb,var(--emp2) 70%,#fff);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 35ms + 450ms)}
+.bh .f.bajo .t i{background:var(--emp)}
+.bh .f.res .t i{background:var(--ink)}
+.listo .bh .t i{width:var(--w)}
+.bh .v{font-variant-numeric:tabular-nums;font-weight:700;min-width:48px;text-align:right}
+.dona{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.dona svg{width:136px;height:136px;flex:none}
+.dona circle.s{transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1) .45s}
+.dona text{font-family:var(--disp);font-weight:700;fill:var(--ink)}
+.leyenda{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;flex:1;min-width:150px}
+.leyenda li{display:flex;gap:8px;align-items:center}
+.leyenda i{width:14px;height:14px;border-radius:3px;flex:none}
+.leyenda b{margin-left:auto;padding-left:10px;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:4px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;text-align:center}
+.col b{font-size:15px;font-variant-numeric:tabular-nums}
+.col i{width:min(58px,80%);height:var(--h);border-radius:6px 6px 2px 2px;background:var(--emp);transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 70ms + 450ms)}
+.col:nth-child(2n) i{background:var(--emp2)}
+.listo .col i{transform:scaleY(1)}
+.col span{font-size:15px;color:var(--ink2);line-height:1.15;min-height:2.3em}
+.concl h3{font-size:24px;margin-bottom:8px;color:var(--emp)}
+.concl ul{margin:0;padding-left:22px;display:grid;gap:6px;font-size:16px}
+.pie-doc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:15px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+
+@media(max-width:1279px){
+  .inf{height:auto}
+  .inf-grid{flex:none}
+  .lienzo{overflow:visible}
+}
+@media(max-width:860px){.inf-grid{grid-template-columns:minmax(0,1fr)}.conf{overflow:visible}}
+@media(max-width:640px){.graficas{grid-template-columns:minmax(0,1fr)}.graf.ancha .bh .f{grid-template-columns:110px 1fr auto}}
+@media(max-width:520px){.portada{grid-template-columns:1fr;gap:8px}.portada img{height:40px}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:10px}.hoja{padding:14px}.lienzo{padding:8px}.vista-barra .demo{width:100%}}
+@media(prefers-reduced-motion:reduce){.hoja > *{opacity:1;transform:none}.bh .t i{width:var(--w)}.col i{transform:none}}
+</style>
+</head>
+<body data-escena="informes">
+<div class="app">
+  <nav class="menu" id="menu"></nav>
+  <main class="contenido">
+    <div class="escena inf" id="inf">
+      <header class="inf-cab">
+        <h1>Informes listos en segundos</h1>
+        <div class="inf-meta"><span class="chip" id="inf-estado"></span><span class="ejemplo">Datos de ejemplo</span></div>
+      </header>
+
+      <div class="inf-grid">
+        <section class="tarjeta conf" aria-label="Configuración del informe">
+          <div class="pest" role="tablist" aria-label="Empresa" id="pest"></div>
+          <fieldset class="tipos" id="tipos" role="tabpanel"></fieldset>
+          <div class="filtros">
+            <label>Sede<select id="f-sede"></select></label>
+            <label>Periodo<select id="f-periodo"></select></label>
+          </div>
+          <button class="boton" type="button" id="generar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.6 7.6 7.5 9.5-4.9 1.9-7 4.9-7.5 9.5-.5-4.6-2.6-7.6-7.5-9.5 4.9-1.9 7-4.9 7.5-9.5Z" fill="currentColor"/></svg>Generar informe</button>
+        </section>
+
+        <section class="tarjeta vista" aria-label="Vista previa del informe" id="vista">
+          <div class="vista-barra">
+            <strong>Vista previa</strong>
+
+            <button class="boton sec" type="button" disabled title="Disponible en la versión final"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF</button>
+            <button class="boton sec" type="button" disabled title="Disponible en la versión final"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M10 10v10" stroke="currentColor" stroke-width="2"/></svg>Excel</button>
+          </div>
+          <div class="lienzo" id="lienzo" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <aside class="aurea-col" id="aurea-col"></aside>
+</div>
+
+<script src="../js/datos.js"></script>
+<script>
+(() => {
+  const P = window.PROMETEO;
+  const n = x => Number(x).toLocaleString("es-CO");
+  const pct = x => `${String(x).replace(".", ",")} %`;
+  const rapido = matchMedia("(prefers-reduced-motion: reduce)");
+  const TOTAL = P.cliente.trabajadores;
+  const pond = k => Math.round(P.sedes.reduce((a, s) => a + s[k] * s.trab, 0) / P.sedes.reduce((a, s) => a + s.trab, 0));
+  const COLORES = ["var(--emp)", "var(--emp2)", "color-mix(in srgb,var(--emp) 35%,#fff)", "var(--ink)"];
+
+  const est = (P.estado && P.estado.informes) || "desarrollo";
+  const chip = document.getElementById("inf-estado");
+  chip.textContent = `${{disponible: "Disponible", desarrollo: "En desarrollo", proximamente: "Próximamente"}[est]}`;
+  chip.classList.toggle("dev", est !== "disponible");
+
+  /* Distribuciones propias de esta escena (ficticias, coherentes con datos.js) */
+  const SERVICIOS = [["Periódico", 61, 11], ["Ingreso", 22, 6], ["Retiro", 9, 4], ["Post-incapacidad", 5, 18], ["Cambio de ocupación", 3, 8]];
+  const RIESGO_CV = [["Bajo", 42], ["Moderado", 41], ["Alto", 17]];
+  const FACTORES_CV = [["Sedentarismo", 58], ["Sobrepeso", 52], ["Presión alta", 31], ["Colesterol alto", 27], ["Tabaquismo", 14]];
+  const EDADES = [["18–25", 14], ["26–35", 33], ["36–45", 29], ["46–55", 17], ["56 o más", 7]];
+  const SEXO = [["Hombres", 62], ["Mujeres", 38]];
+  const PELIGROS = [["Biomecánico", 38], ["Psicosocial", 24], ["Locativo", 21], ["Mecánico", 19], ["Físico", 15], ["Químico", 11], ["Eléctrico", 8]];
+  const NIVEL = [["I", 6], ["II", 22], ["III", 47], ["IV", 25]];
+  const AREAS = [["Producción", 46, 48], ["Logística", 28, 30], ["Administrativa", 22, 23], ["Comercial", 14, 16], ["Mantenimiento", 8, 9]];
+  const TOP_AVANCE = [88, 64, 79, 71, 83];
+  const ESTADO_CURSOS = [["Completados", P.ahdo.completadas], ["En curso", 19], ["Sin iniciar", 100 - P.ahdo.completadas - 19]];
+  const PERIODOS = [
+    {id: "anio", txt: "Ene–nov 2026", largo: "Enero a noviembre de 2026", f: 1},
+    {id: "sem", txt: "Jun–nov 2026", largo: "Junio a noviembre de 2026", f: .56},
+    {id: "tri", txt: "Sep–nov 2026", largo: "Septiembre a noviembre de 2026", f: .29}
+  ];
+
+  /* ---------- gráficas (HTML y SVG, textos de 15 px o más) ---------- */
+  const barrasH = (titulo, filas, {unidad = "", max, umbral, ancha} = {}) => {
+    const m = max || Math.max(...filas.map(f => f.v));
+    return `<div class="graf${ancha ? " ancha" : ""}"><h3>${titulo}</h3><div class="bh">${filas.map((f, i) =>
+      `<div class="f${f.res ? " res" : ""}${umbral != null && f.v < umbral ? " bajo" : ""}" style="--i:${i}"><span class="l" title="${f.l}">${f.l}</span><span class="t"><i style="--w:${(f.v / m * 100).toFixed(1)}%"></i></span><span class="v">${unidad === "%" ? pct(f.v) : n(f.v)}</span></div>`).join("")}</div>${
+      umbral != null ? `<p class="meta"><i></i>Bajo la meta de ${umbral} %</p>` : ""}</div>`;
+  };
+  const dona = (titulo, partes, centro, sub) => {
+    const r = 52, C = 2 * Math.PI * r, tot = partes.reduce((a, p) => a + p[1], 0);
+    let acum = 0;
+    const segs = partes.map((p, i) => {
+      const len = p[1] / tot * C;
+      const s = `<circle class="s" cx="70" cy="70" r="${r}" fill="none" style="stroke:${COLORES[i]};stroke-dasharray:0 ${C}" stroke-width="22" data-d="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-acum).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
+      acum += len;
+      return s;
+    }).join("");
+    return `<div class="graf"><h3>${titulo}</h3><div class="dona"><svg viewBox="0 0 140 140" role="img" aria-label="${titulo}: ${partes.map(p => `${p[0]} ${p[1]} %`).join(", ")}">
+      <circle cx="70" cy="70" r="${r}" fill="none" stroke="#f2ecdf" stroke-width="22"/>${segs}
+      <text x="70" y="72" text-anchor="middle" font-size="30">${centro}</text><text x="70" y="92" text-anchor="middle" font-size="15" style="font-family:var(--sans);font-weight:500;fill:var(--ink2)">${sub}</text></svg>
+      <ul class="leyenda">${partes.map((p, i) => `<li><i style="background:${COLORES[i]}"></i>${p[0]}<b>${pct(p[1])}</b></li>`).join("")}</ul></div></div>`;
+  };
+  const columnas = (titulo, datos, {unidad = "", ancha} = {}) => {
+    const m = Math.max(...datos.map(d => d[1]));
+    return `<div class="graf${ancha ? " ancha" : ""}"><h3>${titulo}</h3><div class="cols" role="img" aria-label="${titulo}: ${datos.map(d => `${d[0]} ${d[1]}`).join(", ")}">${
+      datos.map((d, i) => `<div class="col"><b>${unidad === "%" ? pct(d[1]) : n(d[1])}</b><i style="--h:${Math.max(3, d[1] / m * 100 * .72).toFixed(1)}%;--i:${i}"></i><span>${d[0]}</span></div>`).join("")}</div></div>`;
+  };
+  const porSede = (k, sede) => [...P.sedes].sort((a, b) => a[k] - b[k]).map(s => ({l: s.ciudad, v: s[k], res: sede && s.id === sede.id}));
+
+  /* ---------- catálogo de informes ---------- */
+  const EMPRESAS = {
+    ocupasalud: {nombre: "Ocupasalud", sub: "Salud ocupacional", logo: "ocupasalud", c: "--oc", informes: [
+      {id: "salud", t: "Condiciones de salud general"},
+      {id: "servicio", t: "Salud por servicio"},
+      {id: "cardio", t: "Informe cardiovascular"},
+      {id: "socio", t: "Matriz sociodemográfica"}
+    ]},
+    cuality: {nombre: "Cuality", sub: "Gestión de calidad", logo: "cuality", c: "--cu", informes: [
+      {id: "peligros", t: "Matriz de peligros y riesgos"},
+      {id: "manuales", t: "Manuales de funciones"},
+      {id: "otros", t: "Auditorías y no conformidades"}
+    ]},
+    ahdo: {nombre: "AHDO", sub: "Capacitaciones", logo: "ahdo", c: "--ah", informes: [
+      {id: "avance", t: "Avance en cursos asignados"}
+    ]}
+  };
+
+  function construir(id, sede, per) {
+    const f = per.f, part = sede ? sede.trab / TOTAL : 1;
+    const esc = x => Math.round(x * f * part);
+    const donde = sede ? `la sede ${sede.ciudad}` : "las 14 sedes";
+    const o = P.ocupasalud, c = P.cuality, a = P.ahdo;
+    const peor = k => [...P.sedes].sort((x, y) => x[k] - y[k])[0];
+    const comparar = (k, nom) => `${sede.ciudad}: ${pct(sede[k])} de ${nom}, ${sede[k] >= pond(k) ? "igual o sobre" : "bajo"} el promedio nacional (${pct(pond(k))}).`;
+    switch (id) {
+      case "salud": {
+        const sve = o.sve.reduce((x, v) => x + v.personas, 0);
+        const p = peor("emo");
+        return {
+          kpis: [[n(esc(o.emoRealizados2026)), "exámenes realizados"], [pct(sede ? sede.emo : pond("emo")), "con examen vigente"], [n(Math.round(sve * part)), "personas en vigilancia"]],
+          graf: [dona("Conceptos de aptitud", [["Aptos", o.aptitud.aptos], ["Con restricciones", o.aptitud.conRestricciones], ["Aplazados", o.aptitud.aplazados]], pct(o.aptitud.aptos), "aptos"),
+                 barrasH("Personas en vigilancia", o.sve.map(v => ({l: v.nombre.replace("Conservación auditiva", "Auditiva"), v: Math.round(v.personas * part)}))),
+                 barrasH("Exámenes vigentes por sede", porSede("emo", sede), {unidad: "%", max: 100, umbral: 88, ancha: true})],
+          concl: [`${pct(o.aptitud.aptos)} de los conceptos son aptos; ${pct(o.aptitud.conRestricciones)} requieren ajustes en el puesto.`,
+                  sede ? comparar("emo", "exámenes vigentes") : `${p.ciudad} tiene la menor cobertura (${pct(p.emo)}): programar jornada de exámenes.`,
+                  `Reforzar pausas activas: la vigilancia osteomuscular es la más grande.`]
+        };
+      }
+      case "servicio": {
+        const tot = esc(o.emoRealizados2026);
+        const filas = SERVICIOS.map(s => [s[0], Math.round(tot * s[1] / 100)]);
+        return {
+          kpis: [[n(tot), "exámenes realizados"], [n(filas[0][1]), "periódicos"], [n(filas[1][1]), "de ingreso"]],
+          graf: [columnas("Exámenes por servicio", filas.map(([l, v]) => [l.replace("Cambio de ocupación", "Cambio de cargo").replace("Post-incapacidad", "Reintegro"), v]), {ancha: true}),
+                 barrasH("Con restricciones por servicio", SERVICIOS.map(s => ({l: s[0].replace("Cambio de ocupación", "Cambio de cargo").replace("Post-incapacidad", "Reintegro"), v: s[2]})), {unidad: "%"}),
+                 dona("Distribución", [["Periódico", SERVICIOS[0][1]], ["Ingreso", SERVICIOS[1][1]], ["Retiro", SERVICIOS[2][1]], ["Otros", SERVICIOS[3][1] + SERVICIOS[4][1]]], pct(SERVICIOS[0][1]), "periódicos")],
+          concl: [`Los periódicos son el ${pct(SERVICIOS[0][1])} de la atención en ${donde}.`,
+                  `El reintegro tiene más restricciones (${pct(SERVICIOS[3][2])}): revisar ese proceso.`]
+        };
+      }
+      case "cardio": {
+        const cv = o.sve.find(v => v.nombre === "Cardiovascular").personas;
+        const pers = Math.round(cv * part);
+        return {
+          kpis: [[n(pers), "personas en vigilancia cardiovascular"], [pct(+(cv / TOTAL * 100).toFixed(1)), "de la población"], [n(Math.round(pers * RIESGO_CV[2][1] / 100)), "con riesgo alto"]],
+          graf: [dona("Nivel de riesgo", RIESGO_CV, pct(RIESGO_CV[2][1]), "alto"),
+                 barrasH("Factores asociados", FACTORES_CV.map(x => ({l: x[0], v: x[1]})), {unidad: "%", max: 100})],
+          concl: [`Sedentarismo y sobrepeso lideran: un programa de actividad física tendría el mayor impacto.`,
+                  `Solo datos agregados de ${donde}: sin información individual ni historia clínica.`]
+        };
+      }
+      case "socio": {
+        const t = sede ? sede.trab : TOTAL;
+        return {
+          kpis: [[n(t), "trabajadores"], [pct(SEXO[1][1]), "mujeres"], ["37 años", "edad promedio"]],
+          graf: [columnas("Trabajadores por edad", EDADES.map(e => [e[0], Math.round(t * e[1] / 100)])),
+                 dona("Por sexo", SEXO, pct(SEXO[0][1]), "hombres"),
+                 barrasH("Trabajadores por sede", [...P.sedes].sort((x, y) => y.trab - x.trab).map(s => ({l: s.ciudad, v: s.trab, res: sede && s.id === sede.id})), {ancha: true})],
+          concl: [`El 62 % tiene entre 26 y 45 años.`,
+                  `Bogotá y Medellín reúnen el ${pct(Math.round((1120 + 540) / TOTAL * 100))} de los trabajadores.`]
+        };
+      }
+      case "peligros": {
+        const pend = [...P.sedes].sort((x, y) => x.cal - y.cal).slice(0, c.matricesPeligros.total - c.matricesPeligros.actualizadas);
+        const estado = sede ? (pend.some(s => s.id === sede.id) ? "Pendiente" : "Al día") : `${c.matricesPeligros.actualizadas} de ${c.matricesPeligros.total}`;
+        const fac = sede ? Math.max(.15, Math.min(.6, part * 2)) : 1;
+        return {
+          kpis: [[estado, sede ? "matriz de la sede" : "matrices actualizadas"], [n(Math.round(PELIGROS.reduce((x, p) => x + p[1], 0) * fac)), "peligros identificados"], [pct(NIVEL[0][1] + NIVEL[1][1]), "en niveles I y II"]],
+          graf: [barrasH("Peligros por clase", PELIGROS.map(p => ({l: p[0], v: Math.round(p[1] * fac)}))),
+                 columnas("Nivel de riesgo", NIVEL, {unidad: "%"})],
+          concl: [`El peligro biomecánico es el más frecuente: priorizar ergonomía.`,
+                  `Matrices por actualizar: ${pend.map(s => s.ciudad).join(" y ")}.`]
+        };
+      }
+      case "manuales": {
+        const m = c.manualesFunciones, p = Math.round(m.vigentes / m.total * 100);
+        return {
+          kpis: [[`${m.vigentes} de ${m.total}`, "manuales vigentes"], [pct(p), "de cumplimiento"], [n(m.total - m.vigentes), "cargos por actualizar"]],
+          graf: [barrasH("Vigentes por área", AREAS.map(x => ({l: x[0], v: Math.round(x[1] / x[2] * 100)})), {unidad: "%", max: 100, umbral: 90}),
+                 dona("Estado", [["Vigentes", p], ["Por actualizar", 100 - p]], n(m.vigentes), "vigentes")],
+          concl: [`Comercial tiene más cargos pendientes (${AREAS[3][2] - AREAS[3][1]}).`,
+                  `Manuales al día aseguran exámenes según los riesgos reales del cargo.`]
+        };
+      }
+      case "otros": {
+        const nc = c.noConformidades, p = peor("cal");
+        const cerr = Math.round(c.auditorias.cerradas / c.auditorias.programadas * 100);
+        return {
+          kpis: [[pct(sede ? sede.cal : c.cumplimiento), "de cumplimiento"], [`${c.auditorias.cerradas} de ${c.auditorias.programadas}`, "auditorías cerradas"], [n(nc.abiertas), "no conformidades abiertas"]],
+          graf: [columnas("No conformidades", [["Abiertas", nc.abiertas], ["Cerradas", nc.cerradas]]),
+                 dona("Auditorías", [["Cerradas", cerr], ["Pendientes", 100 - cerr]], `${c.auditorias.cerradas}`, "cerradas"),
+                 barrasH("Cumplimiento por sede", porSede("cal", sede), {unidad: "%", max: 100, umbral: 88, ancha: true})],
+          concl: [`${pct(Math.round(nc.cerradas / (nc.abiertas + nc.cerradas) * 100))} de las no conformidades ya está cerrado.`,
+                  sede ? comparar("cal", "cumplimiento") : `${p.ciudad} tiene el menor cumplimiento (${pct(p.cal)}): auditoría de seguimiento.`]
+        };
+      }
+      case "avance": {
+        const bajas = P.sedes.filter(s => s.cap < 70).sort((x, y) => x.cap - y.cap);
+        return {
+          kpis: [[n(esc(a.inscripciones)), "inscripciones"], [pct(sede ? sede.cap : pond("cap")), "de avance"], [n(esc(a.horas)), "horas de formación"], [n(esc(a.certMintrabajo + a.otrosCertificados)), "certificados"]],
+          graf: [barrasH("Avance por sede", porSede("cap", sede), {unidad: "%", max: 100, umbral: 70, ancha: true}),
+                 barrasH("Cursos más tomados", a.top.map((t, i) => ({l: t, v: TOP_AVANCE[i]})), {unidad: "%", max: 100}),
+                 dona("Inscripciones", ESTADO_CURSOS, pct(ESTADO_CURSOS[0][1]), "completas")],
+          concl: [sede ? comparar("cap", "avance") : `${bajas.length} sedes bajo el 70 %; la más baja es ${bajas[0].ciudad} (${pct(bajas[0].cap)}).`,
+                  `${n(esc(a.certMintrabajo))} certificados válidos ante el Ministerio del Trabajo.`]
+        };
+      }
+    }
+  }
+
+  /* ---------- interfaz ---------- */
+  const raiz = document.getElementById("inf");
+  const pest = document.getElementById("pest");
+  const tipos = document.getElementById("tipos");
+  const fSede = document.getElementById("f-sede");
+  const fPer = document.getElementById("f-periodo");
+  const lienzo = document.getElementById("lienzo");
+  const btn = document.getElementById("generar");
+  let empresa = "ocupasalud", tipo = "salud", generando = false;
+
+  pest.innerHTML = Object.entries(EMPRESAS).map(([k, e]) =>
+    `<button type="button" role="tab" id="tab-${k}" data-k="${k}" aria-controls="tipos"><span class="lg"><img src="../logos/${e.logo}.webp" alt=""></span><span>${e.nombre}<small>${e.sub}</small></span></button>`).join("");
+  fSede.innerHTML = `<option value="">Todas</option>` + [...P.sedes].sort((a, b) => a.ciudad.localeCompare(b.ciudad, "es")).map(s => `<option value="${s.id}">${s.ciudad}</option>`).join("");
+  fPer.innerHTML = PERIODOS.map(p => `<option value="${p.id}">${p.txt}</option>`).join("");
+
+  function pintarTipos() {
+    const e = EMPRESAS[empresa];
+    raiz.style.setProperty("--emp", `var(${e.c})`);
+    raiz.style.setProperty("--emp2", `var(${e.c}2)`);
+    pest.querySelectorAll("button").forEach(b => {
+      const on = b.dataset.k === empresa;
+      b.setAttribute("aria-selected", on);
+      b.tabIndex = on ? 0 : -1;
+    });
+    tipos.setAttribute("aria-labelledby", "tab-" + empresa);
+    if (!e.informes.some(i => i.id === tipo)) tipo = e.informes[0].id;
+    tipos.innerHTML = `<legend>Informe</legend>` + e.informes.map(i =>
+      `<label class="tipo"><input type="radio" name="tipo" value="${i.id}"${i.id === tipo ? " checked" : ""}>${i.t}</label>`).join("");
+  }
+  pest.addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]");
+    if (!b || b.dataset.k === empresa) return;
+    empresa = b.dataset.k; pintarTipos(); marcarVieja();
+  });
+  pest.addEventListener("keydown", e => {
+    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+    e.preventDefault(); e.stopPropagation();
+    const ks = Object.keys(EMPRESAS), i = ks.indexOf(empresa);
+    empresa = ks[(i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : ks.length - 1)) % ks.length];
+    pintarTipos(); marcarVieja();
+    pest.querySelector(`[data-k="${empresa}"]`).focus();
+  });
+  tipos.addEventListener("change", e => { tipo = e.target.value; marcarVieja(); });
+  fSede.addEventListener("change", marcarVieja);
+  fPer.addEventListener("change", marcarVieja);
+
+  function marcarVieja() {
+    if (generando || lienzo.classList.contains("vieja")) return;
+    lienzo.classList.add("vieja");
+    lienzo.insertAdjacentHTML("afterbegin", `<p class="aviso-viejo">Pulse «Generar informe» para ver la nueva selección.</p>`);
+  }
+
+  const espera = ms => new Promise(r => setTimeout(r, rapido.matches ? 0 : ms));
+  const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function mostrar() {
+    const e = EMPRESAS[empresa], inf = e.informes.find(i => i.id === tipo);
+    const sede = P.sedes.find(s => s.id === fSede.value) || null;
+    const per = PERIODOS.find(p => p.id === fPer.value);
+    const d = construir(tipo, sede, per);
+    const partes = [
+      `<header class="portada"><img src="../logos/${e.logo}.webp" alt="${e.nombre}"><div><h2>${inf.t}</h2>
+        <p class="datos-p"><span>${P.cliente.nombre}</span><span>${sede ? "Sede " + sede.ciudad : "Todas las sedes"}</span><span>${per.largo}</span></p></div></header>`,
+      `<div class="kpis">${d.kpis.map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>`,
+      `<div class="graficas">${d.graf.join("")}</div>`,
+      `<section class="concl"><h3>Conclusiones</h3><ul>${d.concl.map(c => `<li>${c}</li>`).join("")}</ul></section>`,
+      `<footer class="pie-doc"><span>Plataforma Prometeo · Fuente: ${e.nombre}</span><span>Corte: ${P.cliente.corte}</span></footer>`
+    ];
+    lienzo.classList.remove("vieja", "listo");
+    lienzo.innerHTML = `<article class="hoja">${partes.map((p, i) => p.replace(/^(\s*<\w+)/, `$1 style="--i:${i}"`)).join("")}</article>`;
+    lienzo.scrollTop = 0;
+    void lienzo.offsetWidth;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      lienzo.classList.add("listo");
+      lienzo.querySelectorAll("circle.s").forEach(c => c.style.strokeDasharray = c.dataset.d);
+    }));
+  }
+
+  async function generar() {
+    if (generando) return;
+    generando = true; btn.disabled = true;
+    const e = EMPRESAS[empresa];
+    lienzo.classList.remove("vieja", "listo");
+    const pasos = [`Consultando ${e.nombre}`, "Calculando indicadores", "Armando gráficas"];
+    lienzo.innerHTML = `<div class="generando"><div class="progreso"><i></i></div><ol>${pasos.map(p => `<li>${CHECK}${p}</li>`).join("")}</ol></div>`;
+    if (matchMedia("(max-width:860px)").matches) document.getElementById("vista").scrollIntoView({behavior: rapido.matches ? "auto" : "smooth", block: "start"});
+    const lis = lienzo.querySelectorAll("li"), barra = lienzo.querySelector(".progreso i");
+    for (let i = 0; i < lis.length; i++) {
+      await espera(350);
+      lis[i].classList.add("ok");
+      barra.style.width = ((i + 1) / lis.length * 100) + "%";
+    }
+    await espera(220);
+    mostrar();
+    generando = false; btn.disabled = false;
+  }
+  btn.addEventListener("click", generar);
+
+  /* Abre con un informe ya generado: Condiciones de salud general, todas las sedes */
+  pintarTipos();
+  mostrar();
+})();
+</script>
+<script src="../js/escenas.js"></script>
+<script src="../js/aurea-widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* Base común de la Plataforma Prometeo. No editar desde una escena: cada escena agrega sus estilos propios en su archivo. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap");
+
+:root{
+  color-scheme:light;
+  /* Paleta del Grupo Prometeo */
+  --c1:#ffffff;--c2:#fffeea;--c3:#c0923e;--c4:#caac70;--c5:#cd952d;--c6:#fce1aa;--c7:#fffddc;--c8:#94622f;
+  /* Texto (marrón profundo para proyector) y apoyos */
+  --ink:#2b1d0e;--ink2:#5c4426;--line:#e9d6a8;
+  --plum:#2a1740;           /* solo para Conecta */
+  --ok:#3f7d3a;--warn:#b7791f;--bad:#a3360f;   /* estados: siempre con texto o ícono, nunca solo color */
+  --disp:"Barlow Condensed","Arial Narrow",sans-serif;
+  --sans:"Figtree",system-ui,sans-serif;
+  --r:16px;
+  --shadow:0 1px 0 #fff inset,0 14px 30px -14px rgba(148,98,47,.35);
+  --bar:64px;
+}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--c2);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--c5);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0;color:var(--ink)}
+h1{font-size:clamp(34px,3.4vw,52px);color:var(--c8)}
+h2{font-size:clamp(26px,2.2vw,36px)}
+h3{font-size:22px}
+p{margin:0}
+
+/* Contenedor de escena */
+.escena{min-height:calc(100vh - var(--bar));padding:clamp(20px,3vw,44px);max-width:1680px;margin:0 auto}
+.tarjeta{background:var(--c1);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+.dato{font:700 clamp(36px,3.2vw,56px)/1 var(--disp);color:var(--ink)}
+.etiqueta{font-size:14px;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;background:var(--c6);color:var(--ink)}
+.chip.dev{background:#fff;border:1px dashed var(--c3);color:var(--c8)}
+.boton{height:48px;padding:0 22px;border:0;border-radius:12px;background:linear-gradient(180deg,var(--c5),var(--c3));color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.boton.sec{background:var(--c1);border:1.5px solid var(--c4);color:var(--c8)}
+.ejemplo{font-size:13px;color:var(--ink2)}
+
+/* ---------- Estructura de la plataforma: menú | contenido | Áurea (ver REVISION.md) ---------- */
+:root{
+  --oc:#1565b0;--oc2:#43a8a8;   /* Ocupasalud */
+  --ah:#5b35c9;--ah2:#0a7fb5;   /* AHDO */
+  --cu:#1b75bc;--cu2:#5d6670;   /* Cuality */
+  --co:#2a1740;--co2:#cd952d;   /* Conecta */
+  --fa:#94622f;--fa2:#cd952d;   /* Facturación */
+  --menu:248px;--ia:360px;
+}
+.app{display:grid;grid-template-columns:var(--menu) minmax(0,1fr) var(--ia);height:100vh;overflow:hidden}
+.contenido{overflow-y:auto;padding:clamp(20px,2.2vw,36px);min-height:0}
+.contenido .escena{min-height:0;padding:0;max-width:none}
+.aurea-col{border-left:1px solid var(--line);background:var(--c7);min-height:0;overflow:hidden;display:flex;flex-direction:column}
+
+.menu{display:flex;flex-direction:column;background:var(--ink);color:#f3e6c6;min-height:0;padding:18px 12px}
+.menu-marca{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;text-decoration:none;color:var(--c6);font:700 22px/1 var(--disp);letter-spacing:.6px}
+.menu-marca img{width:40px;filter:brightness(1.35)}
+.menu-marca small{display:block;font:500 12.5px/1.2 var(--sans);letter-spacing:0;color:#cdb68a;margin-top:3px}
+.menu-items{flex:1;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:2px}
+.menu-grupo{margin:14px 10px 6px;font-size:12.5px;font-weight:600;color:#a8916a}
+.menu-grupo:first-child{margin-top:0}
+.menu-items a{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 12px;border-radius:12px;color:#f3e6c6;text-decoration:none;font-weight:600;font-size:15.5px;transition:background .15s}
+.menu-items a svg{width:22px;height:22px;flex:none;color:var(--acento,var(--c5));filter:brightness(1.4)}
+.menu-items a small{display:block;font-weight:500;font-size:12.5px;color:#b8a47f;line-height:1.2}
+.menu-items a:hover{background:rgba(252,225,170,.08)}
+.menu-items a[aria-current=page]{background:var(--c6);color:var(--ink)}
+.menu-items a[aria-current=page] small{color:var(--ink2)}
+.menu-items a[aria-current=page] svg{filter:none;color:var(--c8)}
+.menu-items a[aria-current=page]::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--c5)}
+.menu-pie{border-top:1px solid rgba(252,225,170,.15);padding-top:12px;margin-top:10px;display:grid;gap:6px}
+.menu-user{display:flex;align-items:center;gap:10px;padding:4px 8px;font-size:14px;font-weight:600}
+.menu-user b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c5);color:var(--ink);font-size:14px;flex:none}
+.menu-user small{display:block;font-weight:500;font-size:12px;color:#b8a47f}
+.menu-salir{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;color:#cdb68a;text-decoration:none;font-size:14px}
+.menu-salir svg{width:20px;height:20px}
+.menu-salir:hover{background:rgba(252,225,170,.08)}
+
+@media(max-width:1279px){.app{grid-template-columns:var(--menu) minmax(0,1fr)}.aurea-col{display:none}}
+@media(max-width:859px){
+  .app{display:block;height:auto;overflow:visible}
+  .menu{position:sticky;top:0;z-index:40;flex-direction:row;align-items:center;padding:8px 10px;gap:8px}
+  .menu-marca{padding:0 6px 0 0}.menu-marca span{display:none}
+  .menu-items{flex-direction:row;overflow-x:auto}.menu-grupo,.menu-pie,.menu-items a small{display:none}
+  .menu-items a{flex:none;min-height:44px;font-size:14px;gap:8px}
+  .menu-items a[aria-current=page]::before{display:none}
+  .contenido{overflow:visible}
+}
+
+/* Barra de navegación antigua (ya no se usa) */
+.barra{position:sticky;top:0;z-index:40;height:var(--bar);display:flex;align-items:center;gap:16px;padding:0 clamp(14px,2vw,28px);
+  background:rgba(255,253,220,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.barra .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--c8);font:700 22px/1 var(--disp);letter-spacing:.5px;flex:none}
+.barra .marca img{width:34px}
+.barra nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.barra nav a{flex:none;padding:8px 12px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:14.5px;font-weight:600;white-space:nowrap}
+.barra nav a:hover{background:var(--c6)}
+.barra nav a[aria-current=page]{background:var(--ink);color:var(--c6)}
+.barra .flechas{display:flex;gap:6px;flex:none}
+.barra .flechas a{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--c1);color:var(--c8);text-decoration:none;font-size:18px}
+.barra .flechas a[aria-disabled=true]{opacity:.35;pointer-events:none}
+@media(max-width:700px){.barra nav{display:none}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguridad · Plataforma Prometeo</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+.seg{display:flex;flex-direction:column;gap:clamp(14px,1.4vw,22px);min-height:100%}
+.seg-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.seg-cab h1{font-size:clamp(32px,2.6vw,46px)}
+.seg-cab p{color:var(--ink2);font-size:clamp(16px,1.05vw,18px);margin-top:4px}
+.chip{font-size:15px;white-space:nowrap}
+.chip svg{width:16px;height:16px;flex:none}
+.chip.todo{background:var(--ink);color:var(--c6);padding:7px 16px}
+
+.seg-grid{flex:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(14px,1.3vw,20px);min-height:0}
+@media(max-width:1100px){.seg-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Diagrama de capas ---------- */
+.capas{position:relative;display:flex;flex-direction:column;padding:16px 18px 16px 70px}
+.cab-capas{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.cab-capas h2{font-size:clamp(24px,1.7vw,30px)}
+.extremo{position:relative;display:flex;align-items:center;height:42px;font-weight:700;font-size:16px;color:var(--c8)}
+.extremo .nodo{position:absolute;left:-55px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--c6)}
+.extremo .nodo svg{width:22px;height:22px}
+.columna{position:absolute;left:37px;width:4px;border-radius:4px;background:linear-gradient(var(--c4),var(--c8));opacity:.5}
+.punto{position:absolute;left:29px;width:20px;height:20px;border-radius:50%;background:var(--c5);border:3px solid #fff;box-shadow:0 0 0 5px rgba(205,149,45,.3);transition:top .7s cubic-bezier(.22,1,.36,1);z-index:2}
+.lista-capas{display:flex;flex-direction:column;gap:7px;margin:4px 0}
+.capa{border-radius:14px;border:1.5px solid var(--line);background:var(--t);transition:border-color .25s,box-shadow .25s}
+.capa > button{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:58px;padding:6px 14px 6px 8px;border:0;background:none;text-align:left;border-radius:14px}
+.capa .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--c1);color:var(--c8);box-shadow:0 2px 6px -3px rgba(148,98,47,.4)}
+.capa .ic svg{width:26px;height:26px}
+.capa .nom{font:700 clamp(22px,1.55vw,27px)/1 var(--disp);color:var(--ink);letter-spacing:.2px}
+.capa .ok{display:flex;align-items:center;gap:6px;color:var(--ok);font-weight:700;font-size:15px}
+.capa .ok svg{width:20px;height:20px}
+.capa.pasa{border-color:var(--c5);box-shadow:0 0 0 3px rgba(205,149,45,.25)}
+.capa.abierta{border-color:var(--c8);background:var(--c1);box-shadow:0 12px 26px -16px rgba(148,98,47,.6)}
+.capa.abierta .ic{background:var(--ink);color:var(--c6)}
+.medidas{list-style:none;margin:0;padding:0 16px 12px 68px;display:grid;gap:8px}
+.capa:not(.abierta) .medidas{display:none}
+.medidas li b{display:block;font-size:16.5px;line-height:1.25}
+.medidas li span{display:block;font-size:15.5px;color:var(--ink2);line-height:1.35}
+
+/* ---------- Columna derecha ---------- */
+.lado{display:flex;flex-direction:column;gap:clamp(14px,1.3vw,20px);min-height:0}
+.bloque h2{font-size:clamp(23px,1.6vw,28px);margin-bottom:10px}
+.bloque .tit{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.bloque .tit h2{margin:0}
+.ia{background:var(--ink);border-color:var(--ink);color:#fff7df}
+.ia h2{color:var(--c6)}
+.ia ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ia li{display:flex;align-items:center;gap:12px;font-size:16.5px;font-weight:600}
+.ia li svg{width:24px;height:24px;color:var(--c5);flex:none}
+.registro{flex:1;display:flex;flex-direction:column;min-height:0}
+.eventos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;overflow:hidden}
+.ev{display:grid;grid-template-columns:50px minmax(0,1fr) 24px;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--c7);border:1px solid var(--line);font-size:15px;line-height:1.3}
+.ev.nuevo{animation:entra .4s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(-6px)}}
+.ev time{font:600 17px/1 var(--disp);color:var(--c8);font-variant-numeric:tabular-nums}
+.ev b{font-weight:700}
+.ev .r svg{width:22px;height:22px}
+.ev .r.ok{color:var(--ok)}.ev .r.bloq{color:var(--bad)}.ev .r.info{color:var(--c8)}
+.registro .pie{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.ejemplo{font-size:15px}
+.boton.sec.peq{height:44px;padding:0 16px;font-size:15px}
+.boton svg{width:18px;height:18px}
+
+/* A 1600×900 y mayores, la escena ocupa exactamente el alto disponible */
+@media(min-width:1101px) and (min-height:760px){
+  .contenido{display:flex;flex-direction:column}
+  .seg{flex:1;min-height:0}
+}
+@media(max-width:520px){
+  .capas{padding:14px 12px 14px 56px}
+  .extremo .nodo{left:-46px;width:36px;height:36px}
+  .columna{left:26px}.punto{left:18px}
+  .capa > button{grid-template-columns:40px minmax(0,1fr) auto;gap:10px}
+  .capa .ic{width:40px;height:40px}
+  .capa .ok span{display:none}
+  .medidas{padding-left:16px}
+}
+</style>
+</head>
+<body data-escena="seguridad">
+<div class="app">
+  <nav class="menu" id="menu"></nav>
+  <main class="contenido">
+    <div class="escena seg">
+      <header class="seg-cab">
+        <div>
+          <h1>Seguridad de la información y de la IA</h1>
+          <p>Haga clic en cada capa.</p>
+        </div>
+        <span class="chip todo" id="chipTodo"></span>
+      </header>
+
+      <div class="seg-grid">
+        <section class="tarjeta capas" aria-labelledby="t-capas">
+          <div class="cab-capas"><h2 id="t-capas">Capas de protección</h2><button class="boton sec peq" id="recorrer" type="button"><span data-ic="ruta"></span>Recorrer</button></div>
+          <div class="columna" id="columna" aria-hidden="true"></div>
+          <div class="punto" id="punto" aria-hidden="true"></div>
+          <div class="extremo" id="ext-ini"><span class="nodo" data-ic="persona"></span>Persona que ingresa</div>
+          <div class="lista-capas" id="listaCapas"></div>
+          <div class="extremo" id="ext-fin"><span class="nodo" data-ic="datos"></span><span id="datosDe">Datos de su empresa</span></div>
+        </section>
+
+        <div class="lado">
+          <section class="tarjeta bloque ia" aria-labelledby="t-ia">
+            <h2 id="t-ia">IA responsable con <span class="ia-nombre">Áurea</span></h2>
+            <ul id="ia"></ul>
+          </section>
+          <section class="tarjeta bloque registro" aria-labelledby="t-reg">
+            <div class="tit"><h2 id="t-reg">Registro de auditoría</h2><button class="boton sec peq" id="reiniciar" type="button"><span data-ic="reloj"></span>Repetir</button></div>
+            <ol class="eventos" id="eventos" aria-live="polite"></ol>
+            <div class="pie"><span class="ejemplo">Datos de ejemplo</span></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <aside class="aurea-col" id="aurea-col"></aside>
+</div>
+
+<script src="../js/datos.js"></script>
+<script>
+(() => {
+  const P = window.PROMETEO;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = s => document.querySelector(s);
+
+  const I = {
+    persona:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+    datos:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    llave:'<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/>',
+    rol:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3 2.8 3 5.5"/>',
+    lista:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    candado:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    nube:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/>',
+    ley:'<path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',
+    ruta:'<circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.5 5H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h6.5"/>',
+    reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>',
+    visto:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    bloq:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+    noentrena:'<path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-3 6.5A4 4 0 0 0 9 21h6a4 4 0 0 0 4-6.5A4 4 0 0 0 16 8V7a4 4 0 0 0-4-4z"/><path d="M4 4l16 16"/>',
+    ojo:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    anonimo:'<circle cx="12" cy="9" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M8 9h8"/>',
+    fuente:'<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 17h5"/>',
+    criterio:'<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>'
+  };
+  const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+  document.querySelectorAll("[data-ic]").forEach(e => e.innerHTML = svg(e.dataset.ic));
+  document.querySelectorAll(".ia-nombre").forEach(e => e.textContent = P.ia);
+
+  const empresa = P.cliente.nombre;
+  $("#datosDe").textContent = `Datos de ${empresa}`;
+  const sede = id => P.sedes.find(s => s.id === id).ciudad;
+
+  /* Seis capas, de la persona a los datos. Todas las medidas están disponibles. Tonos: de claro a oscuro. */
+  const CAPAS = [
+    {nom:"Acceso", ic:"llave", t:"#fffdf0", m:[
+      ["Verificación en dos pasos", "Contraseña más un código en cada ingreso."],
+      ["Cierre automático de sesión", "La sesión se cierra sola si el equipo queda sin uso."]]},
+    {nom:"Permisos", ic:"rol", t:"#fff8de", m:[
+      ["Permisos por rol y por sede", "Cada persona ve solo lo de su cargo y su sede."],
+      ["Reserva de la historia clínica", "La empresa ve el concepto de aptitud, no los diagnósticos (Resolución 1843 de 2025)."]]},
+    {nom:"Auditoría", ic:"lista", t:"#fff2cc", m:[
+      ["Registro de auditoría", "Queda constancia de quién consultó qué y cuándo."]]},
+    {nom:"Cifrado", ic:"candado", t:"#feeabb", m:[
+      ["Información cifrada", "Ilegible para quien la intercepte."],
+      ["Información de cada cliente separada", `Los datos de ${empresa} están aislados de los de otros clientes.`]]},
+    {nom:"Nube y respaldos", ic:"nube", t:"#fde3ab", m:[
+      ["Infraestructura en la nube", "Disponible en todas las sedes, sin servidores propios."],
+      ["Respaldos y plan de recuperación", "Copias periódicas y restablecimiento ante una falla."]]},
+    {nom:"Marco legal", ic:"ley", t:"#fcdc9c", m:[
+      ["Tratamiento de datos personales", "Ley 1581 de 2012 y Decreto 1377 de 2013 (hoy en el Decreto 1074 de 2015): autorización expresa para datos de salud y derecho a conocer, actualizar, rectificar y suprimir. Vigila la Superintendencia de Industria y Comercio."]]}
+  ];
+  const total = CAPAS.reduce((a, c) => a + c.m.length, 0);
+  $("#chipTodo").innerHTML = `${svg("visto")}Las ${total} medidas: disponibles`;
+
+  const lista = $("#listaCapas");
+  lista.innerHTML = CAPAS.map((c, i) => `
+    <div class="capa" data-i="${i}" style="--t:${c.t}">
+      <button type="button" aria-expanded="false" aria-controls="med-${i}">
+        <span class="ic">${svg(c.ic)}</span>
+        <span class="nom">${c.nom}</span>
+        <span class="ok">${svg("check")}<span>Disponible</span></span>
+      </button>
+      <ul class="medidas" id="med-${i}">${c.m.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join("")}</ul>
+    </div>`).join("");
+  const capasEl = [...lista.querySelectorAll(".capa")];
+
+  const punto = $("#punto"), columna = $("#columna"), cont = $(".capas");
+  const centro = el => { const a = el.getBoundingClientRect(), b = cont.getBoundingClientRect(); return a.top - b.top + Math.min(a.height, 62) / 2; };
+  function dibujar(){
+    const ini = centro($("#ext-ini")), fin = centro($("#ext-fin"));
+    columna.style.top = ini + "px"; columna.style.height = (fin - ini) + "px";
+  }
+  let actual = -1;
+  function moverPunto(i){
+    actual = i;
+    punto.style.top = (centro(i < 0 ? $("#ext-ini") : i >= capasEl.length ? $("#ext-fin") : capasEl[i]) - 10) + "px";
+  }
+  function abrir(i){
+    capasEl.forEach((c, j) => {
+      c.classList.toggle("abierta", j === i);
+      c.querySelector("button").setAttribute("aria-expanded", j === i);
+    });
+    dibujar(); moverPunto(i);
+  }
+  lista.addEventListener("click", e => {
+    const b = e.target.closest(".capa > button"); if (!b) return;
+    parar();
+    const i = +b.parentElement.dataset.i;
+    abrir(b.getAttribute("aria-expanded") === "true" ? -1 : i);
+  });
+
+  /* Animación protagonista: el punto baja de la persona a los datos, capa por capa */
+  let timers = [];
+  const parar = () => { timers.forEach(clearTimeout); timers = []; capasEl.forEach(c => c.classList.remove("pasa")); };
+  function recorrer(){
+    parar(); abrir(-1);
+    if (reduce) { abrir(0); return; }
+    CAPAS.forEach((c, i) => timers.push(setTimeout(() => {
+      capasEl.forEach((x, j) => x.classList.toggle("pasa", j === i)); moverPunto(i);
+    }, 400 + i * 650)));
+    timers.push(setTimeout(() => { capasEl.forEach(x => x.classList.remove("pasa")); moverPunto(CAPAS.length); }, 400 + CAPAS.length * 650));
+    timers.push(setTimeout(() => abrir(0), 1100 + CAPAS.length * 650));
+  }
+  $("#recorrer").addEventListener("click", recorrer);
+
+  /* IA responsable: ícono y pocas palabras */
+  $("#ia").innerHTML = [
+    ["noentrena", "No entrena modelos con sus datos"],
+    ["ojo", "Responde solo con lo que usted puede ver"],
+    ["anonimo", "Informes anonimizados"],
+    ["fuente", "Cada respuesta cita su fuente"],
+    ["criterio", "No reemplaza el criterio médico"]
+  ].map(([ic, t]) => `<li>${svg(ic)}<span>${t}</span></li>`).join("");
+
+  /* Registro de auditoría de demostración */
+  const EV = [
+    ["07:52", P.cliente.usuaria, "ingresó con verificación en dos pasos", "ok"],
+    ["08:06", `Coordinador SST de ${sede("med")}`, "descargó los conceptos de aptitud de su sede", "ok"],
+    ["08:13", `Supervisor de ${sede("cal")}`, `intentó ver un trabajador de ${sede("baq")}`, "bloq"],
+    ["08:21", "Analista de talento humano", "intentó abrir un diagnóstico médico", "bloq"],
+    ["08:27", P.ia, `respondió sobre exámenes de ${sede("buc")} citando la fuente`, "ok"],
+    ["08:34", "Coordinadora de calidad", "exportó un informe anonimizado", "ok"],
+    ["08:41", `Equipo de ${sede("ctg")}`, "sesión cerrada por inactividad", "info"]
+  ];
+  const RES = {ok:["visto","Permitido"], bloq:["bloq","Bloqueado"], info:["info","Cierre automático"]};
+  const ol = $("#eventos");
+  const fila = (e, nuevo) => `<li class="ev${nuevo ? " nuevo" : ""}"><time>${e[0]}</time><span><b>${e[1]}</b> ${e[2]}</span>
+    <span class="r ${e[3]}" role="img" aria-label="${RES[e[3]][1]}" title="${RES[e[3]][1]}">${svg(RES[e[3]][0])}</span></li>`;
+  const MAX = 5;
+  let evT = [];
+  function registro(){
+    evT.forEach(clearTimeout); evT = [];
+    if (reduce) { ol.innerHTML = EV.slice(-MAX).reverse().map(e => fila(e)).join(""); return; }
+    ol.innerHTML = "";
+    EV.forEach((e, i) => evT.push(setTimeout(() => {
+      ol.insertAdjacentHTML("afterbegin", fila(e, true));
+      while (ol.children.length > MAX) ol.lastElementChild.remove();
+    }, 600 + i * 2000)));
+  }
+  $("#reiniciar").addEventListener("click", registro);
+
+  /* Inicio */
+  dibujar(); moverPunto(-1);
+  addEventListener("resize", () => { dibujar(); moverPunto(actual); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { dibujar(); recorrer(); });
+  registro();
+})();
+</script>
+<script src="../js/escenas.js"></script>
+<script src="../js/aurea-widget.js"></script>
+</body>
+</html>

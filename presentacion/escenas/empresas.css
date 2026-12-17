@@ -1,0 +1,47 @@
+/* Escenas de empresa v2 (Ocupasalud, Cuality, Capacitaciones AHDO, Conecta, Facturación).
+   Viven en .contenido de la estructura de tres columnas (ver REVISION.md).
+   Diseñadas para ~990 × 900 px sin desplazamiento a 1600×900. Nada por debajo de 15 px.
+   Cada escena define --m (primario) y --m2 (secundario) de su marca. */
+
+.esc{--m:var(--c8);--m2:var(--c5);display:flex;flex-direction:column;gap:14px;min-height:100%}
+.esc .chip{font-size:15px;padding:5px 14px}
+.esc .ejemplo{font-size:15px;color:var(--ink2)}
+.esc h1{color:#fff;font-size:clamp(32px,2.6vw,46px);line-height:1.04;text-wrap:balance}
+.esc h2{font-size:clamp(24px,1.9vw,30px)}
+
+/* Encabezado con el color de la marca */
+.banda{position:relative;border-radius:22px;color:#fff;padding:clamp(20px,2vw,30px);
+  background:linear-gradient(115deg,var(--m) 0%,var(--m) 35%,var(--m2) 100%);overflow:hidden;isolation:isolate}
+.banda::after{content:"";position:absolute;inset:auto -60px -120px auto;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%);z-index:-1}
+.kicker{display:block;font:600 clamp(17px,1.25vw,20px)/1.2 var(--sans);color:rgba(255,255,255,.88);margin-bottom:6px}
+.placa{background:#fff;border-radius:16px;padding:12px 18px;display:grid;place-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);flex:none}
+.placa img{width:auto;max-width:100%;object-fit:contain}
+.chip.claro{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.chip.claro svg{width:16px;height:16px}
+.banda .ejemplo{color:rgba(255,255,255,.9);align-self:center}
+
+/* Cifras clave: máximo tres, en el color de la empresa */
+.cifras3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cifras3 li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;border-top:5px solid var(--m)}
+.num{font:700 clamp(40px,3.4vw,60px)/1 var(--disp);color:var(--m);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.num small{font-size:.5em;letter-spacing:0}
+.rotulo{font-size:17px;font-weight:600;color:var(--ink);line-height:1.25}
+
+/* Superficie blanca para la pieza protagonista */
+.lienzo{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(16px,1.6vw,24px)}
+
+/* Barras reutilizables */
+.barras{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.barras li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3.4em;align-items:center;gap:12px;font-size:16px}
+.barras .pista{height:14px;border-radius:99px;background:color-mix(in srgb,var(--m) 10%,#fff);overflow:hidden}
+.barras .relleno{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--m),var(--m2));transform-origin:left}
+.barras b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:700px){
+  .cifras3{grid-template-columns:minmax(0,1fr)}
+  .cifras3 li{flex-direction:row;align-items:baseline;gap:14px}
+  .barras li{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.2em;gap:8px}
+}

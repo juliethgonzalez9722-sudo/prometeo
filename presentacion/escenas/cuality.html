@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuality, Sistemas de gestión de calidad · Plataforma Prometeo</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="empresas.css">
+<style>
+.cu{--m:var(--cu);--m2:var(--cu2)}
+
+/* Encabezado horizontal */
+.cab-cu{display:flex;align-items:center;gap:clamp(16px,2vw,28px);padding-block:clamp(16px,1.6vw,24px)}
+.cab-cu .placa{width:92px;height:92px;border-radius:50%;padding:12px}
+.cab-cu .placa img{max-height:66px}
+.cab-cu h1{flex:1;min-width:0}
+.cab-cu .lado{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+
+/* Pieza protagonista */
+.medicion{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.2vh,28px)}
+.medidor{position:relative;width:min(100%,560px)}
+.medidor svg{display:block;width:100%;height:auto}
+.medidor .pista{stroke:color-mix(in srgb,var(--cu) 12%,#fff)}
+.medidor .arco{stroke-dasharray:100;stroke-dashoffset:var(--fin)}
+.medidor .lectura{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;line-height:1}
+.medidor .valor{font:700 clamp(88px,8vw,128px)/.9 var(--disp);color:var(--cu);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.medidor .valor small{font-size:.42em;letter-spacing:0;margin-left:4px}
+.medidor .palabra{font-size:clamp(19px,1.4vw,22px);font-weight:600;color:var(--ink2);margin-top:6px}
+.anillo .fondo{stroke:color-mix(in srgb,var(--cu) 14%,#fff)}
+.anillo .lleno{stroke:var(--cu)}
+
+@media (prefers-reduced-motion:no-preference){
+  .medidor .arco{animation:llenar 1.6s cubic-bezier(.22,1,.36,1) .25s both}
+  @keyframes llenar{from{stroke-dashoffset:100}}
+}
+
+.anillos{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.anillos li{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--cu) 5%,#fff)}
+.anillo{position:relative;width:88px;height:88px;flex:none}
+.anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anillo .cifra{position:absolute;inset:0;display:grid;place-items:center;font:700 34px/1 var(--disp);color:var(--cu);font-variant-numeric:tabular-nums}
+.anillos .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.anillos .de{font-size:16px;color:var(--ink2)}
+.anillos .et{font-size:18px;font-weight:600;line-height:1.2}
+
+.aviso{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:16px;padding:14px 20px;background:#fff4ee;color:var(--ink);font-size:18px}
+.aviso svg{width:24px;height:24px;color:var(--bad);flex:none}
+.aviso b{font-weight:700}
+.aviso .nc{margin-left:auto;font-size:16px;color:var(--ink2)}
+.aviso .nc b{font:700 22px/1 var(--disp);color:var(--ink)}
+
+@media (max-width:1000px){.anillos{grid-template-columns:minmax(0,1fr)}.anillos li{justify-content:flex-start}}
+@media (max-width:700px){
+  .cab-cu{flex-wrap:wrap}
+  .cab-cu .placa{width:76px;height:76px;padding:10px}
+  .cab-cu .placa img{max-height:54px}
+  .cab-cu .lado{flex-direction:row;align-items:center;width:100%}
+  .aviso .nc{margin-left:0}
+}
+</style>
+</head>
+<body data-escena="cuality">
+<div class="app">
+<nav class="menu" id="menu"></nav>
+<main class="contenido">
+<div class="esc cu">
+  <header class="banda cab-cu">
+    <span class="placa"><img src="../logos/cuality.webp" alt="Cuality, gestión en acreditación y calidad" width="263" height="220"></span>
+    <h1>Listo para cualquier auditoría</h1>
+    <div class="lado">
+      <span class="chip claro" id="estado"></span>
+      <span class="ejemplo" id="ejemplo"></span>
+    </div>
+  </header>
+
+  <section class="lienzo medicion" aria-label="Cumplimiento del sistema de gestión">
+    <div class="medidor" id="medidor">
+      <svg viewBox="0 0 400 214" aria-hidden="true">
+        <defs><linearGradient id="g-cu" x1="0" x2="1"><stop offset="0" style="stop-color:var(--cu2)"/><stop offset=".55" style="stop-color:var(--cu)"/></linearGradient></defs>
+        <path class="pista" d="M30 200 A170 170 0 0 1 370 200" fill="none" stroke-width="30" stroke-linecap="round" pathLength="100"/>
+        <path class="arco" d="M30 200 A170 170 0 0 1 370 200" fill="none" stroke="url(#g-cu)" stroke-width="30" stroke-linecap="round" pathLength="100"/>
+      </svg>
+      <div class="lectura"><span class="valor" id="valor"></span><span class="palabra">cumplimiento</span></div>
+    </div>
+    <ul class="anillos" id="anillos"></ul>
+  </section>
+
+  <p class="aviso" id="aviso"></p>
+</div>
+</main>
+<aside class="aurea-col" id="aurea-col"></aside>
+</div>
+
+<script src="../js/datos.js"></script>
+<script>
+{
+  const P = window.PROMETEO, C = P.cuality;
+  const estados = {disponible:"Disponible", desarrollo:"En desarrollo", proximamente:"Próximamente"};
+  document.getElementById("estado").textContent = estados[P.estado.cuality];
+  document.getElementById("ejemplo").textContent = "Datos de ejemplo";
+
+  /* Medidor principal */
+  document.getElementById("valor").innerHTML = `${C.cumplimiento}<small>%</small>`;
+  document.getElementById("medidor").style.setProperty("--fin", 100 - C.cumplimiento);
+  document.getElementById("medidor").setAttribute("role", "img");
+  document.getElementById("medidor").setAttribute("aria-label", `${C.cumplimiento} % de cumplimiento`);
+
+  /* Tres anillos: estáticos, la única animación es el medidor */
+  const au = C.auditorias, mz = C.matricesPeligros, mf = C.manualesFunciones;
+  const r = 38, L = 2 * Math.PI * r;
+  document.getElementById("anillos").innerHTML = [
+    [au.cerradas, au.programadas, "Auditorías"],
+    [mz.actualizadas, mz.total, "Matrices de peligros"],
+    [mf.vigentes, mf.total, "Manuales de funciones"]
+  ].map(([a, b, et]) => `<li><span class="anillo">
+      <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="${r}" fill="none" class="fondo" stroke-width="9"/>
+      <circle cx="44" cy="44" r="${r}" fill="none" class="lleno" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - a / b)}"/></svg>
+      <span class="cifra"${String(a).length > 2 ? ' style="font-size:28px"' : ""}>${a}</span></span>
+      <span class="txt"><span class="et">${et}</span><span class="de">de ${b}</span></span></li>`).join("");
+
+  /* Sedes con matriz pendiente: las de menor cumplimiento, tantas como falten por actualizar */
+  const pend = [...P.sedes].sort((a, b) => a.cal - b.cal).slice(0, mz.total - mz.actualizadas)
+    .map(s => s.ciudad).sort((a, b) => a.localeCompare(b, "es"));
+  const lista = pend.length > 1 ? pend.slice(0, -1).join(", ") + " y " + pend.at(-1) : pend.join("");
+  const alerta = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>`;
+  document.getElementById("aviso").innerHTML = pend.length
+    ? `${alerta}<span>Matriz de peligros pendiente en <b>${lista}</b></span><span class="nc"><b>${C.noConformidades.abiertas}</b> no conformidades abiertas</span>`
+    : `<span class="nc"><b>${C.noConformidades.abiertas}</b> no conformidades abiertas</span>`;
+}
+</script>
+<script src="../js/escenas.js"></script>
+<script src="../js/aurea-widget.js"></script>
+</body>
+</html>

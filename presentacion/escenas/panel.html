@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Plataforma Prometeo</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+/* ---------- Dashboard: anillos por empresa ---------- */
+.contenido{container-type:inline-size}
+.dash{display:flex;flex-direction:column;gap:clamp(18px,2.4cqi,30px)}
+
+/* Encabezado */
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.cab h1{font-size:clamp(36px,4.4cqi,56px);line-height:1}
+.cab .cliente{margin-top:6px;font-size:clamp(16px,1.8cqi,20px);font-weight:600;color:var(--ink)}
+.cab .marcas{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cab .chip,.cab .ejemplo{font-size:15px}
+
+/* Anillos */
+.anillos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6cqi,22px)}
+.anillo{--k:var(--c8);--fondo:#fff;--pista:#efe6d2;--txt:var(--ink);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.2cqi,14px);height:100%;
+  padding:clamp(16px,2cqi,24px) clamp(12px,1.4cqi,18px);border-radius:20px;background:var(--fondo);border:1px solid var(--line);
+  box-shadow:var(--shadow);text-decoration:none;color:var(--txt);transition:transform .2s ease,box-shadow .2s ease}
+.anillo:hover{transform:translateY(-3px);box-shadow:0 1px 0 #fff inset,0 20px 36px -16px rgba(148,98,47,.45)}
+.anillo .marca{height:clamp(30px,3.6cqi,40px);display:flex;align-items:center;justify-content:center;gap:8px;font:700 clamp(22px,2.5cqi,28px)/1 var(--disp);color:var(--k)}
+.anillo .marca img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.anillo .marca svg{width:28px;height:28px;flex:none}
+.anillo .aro{position:relative;width:min(100%,clamp(140px,20cqi,240px));aspect-ratio:1}
+.anillo .aro svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anillo .pista{fill:none;stroke:var(--pista);stroke-width:14}
+.anillo .arco{fill:none;stroke:var(--k);stroke-width:14;stroke-linecap:round;stroke-dasharray:var(--l) var(--l);stroke-dashoffset:var(--fin);
+  animation:llenar 1.4s cubic-bezier(.25,.8,.25,1) var(--d,0s) both}
+@keyframes llenar{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:var(--fin)}}
+.anillo .cifra{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 clamp(44px,5.6cqi,72px)/1 var(--disp);color:var(--k);font-variant-numeric:tabular-nums}
+.anillo .cifra small{font-size:.5em;margin-left:2px}
+.anillo .eti{font-size:clamp(16px,1.8cqi,20px);font-weight:600;line-height:1.2;text-align:center}
+.anillo.oc{--k:var(--oc)}
+.anillo.cu{--k:var(--cu)}
+.anillo.ah{--k:var(--ah)}
+.anillo.co{--k:var(--co2);--fondo:var(--co);--pista:rgba(255,255,255,.14);--txt:#f4ead8;border-color:var(--co)}
+
+/* Sedes que requieren atención */
+.atencion{display:flex;flex-direction:column;gap:14px}
+.atencion h2{font-size:clamp(26px,3cqi,34px);display:flex;align-items:center;gap:10px}
+.atencion h2 svg{width:28px;height:28px;color:var(--bad);flex:none}
+.sedes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6cqi,22px)}
+.sede{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(14px,1.8cqi,20px) clamp(16px,2cqi,22px);display:flex;flex-direction:column;gap:10px}
+.sede .tope{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sede h3{font-size:clamp(26px,2.9cqi,32px)}
+.sede .trab{font-size:16px;color:var(--ink2)}
+.ind{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ind li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:12px;background:var(--c7)}
+.ind .n{display:flex;align-items:center;gap:8px;font-size:clamp(16px,1.7cqi,18px);font-weight:600;color:var(--ink2)}
+.ind .n svg{width:22px;height:22px;flex:none}
+.ind .v{font:700 clamp(26px,2.9cqi,32px)/1 var(--disp);font-variant-numeric:tabular-nums;color:var(--ink)}
+.ind li.bajo{background:#fbe9e2}
+.ind li.bajo .n,.ind li.bajo .v{color:var(--bad)}
+
+/* Franja final */
+.franja{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 40px;padding:14px 18px;border-top:1px solid var(--line);font-size:clamp(16px,1.8cqi,19px);color:var(--ink2)}
+.franja span{display:inline-flex;align-items:center;gap:10px}
+.franja svg{width:24px;height:24px;color:var(--c8);flex:none}
+.franja b{font:700 1.5em/1 var(--disp);color:var(--ink)}
+
+@container (max-width:820px){
+  .anillos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sedes{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body data-escena="panel">
+<div class="app">
+  <nav class="menu" id="menu"></nav>
+  <main class="contenido">
+    <div class="dash escena">
+
+      <header class="cab">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="cliente" id="cliente"></p>
+        </div>
+        <div class="marcas">
+          <span class="chip dev">En desarrollo</span>
+          <span class="ejemplo">Datos de ejemplo</span>
+        </div>
+      </header>
+
+      <ul class="anillos" id="anillos" aria-label="Indicador principal de cada empresa"></ul>
+
+      <section class="atencion" aria-labelledby="t-atencion">
+        <h2 id="t-atencion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17h.01"/></svg>Requieren atención</h2>
+        <ul class="sedes" id="sedes"></ul>
+      </section>
+
+      <p class="franja" id="franja"></p>
+    </div>
+  </main>
+  <aside class="aurea-col" id="aurea-col"></aside>
+</div>
+
+<script src="../js/datos.js"></script>
+<script>
+(() => {
+  const P = window.PROMETEO, S = P.sedes;
+  const nf = new Intl.NumberFormat("es-CO");
+  const $ = id => document.getElementById(id);
+  const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICO = {
+    salud: ico('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/><path d="M8 11h2l1-2 2 4 1-2h2"/>'),
+    formacion: ico('<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>'),
+    calidad: ico('<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.2 2.6 2.6 5-5.3"/>'),
+    alerta: ico('<path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17h.01"/>'),
+    conecta: ico('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.4-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10h7M8.5 13.5h4.5"/>'),
+    factura: ico('<path d="M6 2.8h12v18.4l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>'),
+    personas: ico('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18.5 14.8c1.8.7 2.8 2.4 3.1 5.2"/>')
+  };
+
+  $("cliente").textContent = P.cliente.nombre;
+
+  /* ---------- Cuatro anillos, uno por empresa ---------- */
+  const total = S.reduce((s, x) => s + x.trab, 0);
+  const emo = Math.round(S.reduce((s, x) => s + x.trab * x.emo, 0) / total);
+  const R = 86, L = +(2 * Math.PI * R).toFixed(1);
+  const ANILLOS = [
+    {c: "oc", href: "ocupasalud.html", marca: `<img src="../logos/ocupasalud.webp" alt="Ocupasalud">`, v: emo, eti: "Exámenes vigentes"},
+    {c: "cu", href: "cuality.html", marca: `<img src="../logos/cuality.webp" alt="">Cuality`, v: P.cuality.cumplimiento, eti: "Cumplimiento"},
+    {c: "ah", href: "ahdo.html", marca: `<img src="../logos/ahdo.webp" alt="AHDO">`, v: P.ahdo.completadas, eti: "Cursos completados"},
+    {c: "co", href: "conecta.html", marca: `${ICO.conecta}Conecta`, v: P.conecta.respuesta, eti: `Respuesta por ${P.conecta.canal}`}
+  ];
+  $("anillos").innerHTML = ANILLOS.map((a, i) => `
+    <li><a class="anillo ${a.c}" href="${a.href}" aria-label="${a.eti}: ${a.v} %">
+      <span class="marca">${a.marca}</span>
+      <span class="aro">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="pista" cx="100" cy="100" r="${R}"/>
+          <circle class="arco" cx="100" cy="100" r="${R}" style="--l:${L};--fin:${(L * (1 - a.v / 100)).toFixed(1)};--d:${(i * .12).toFixed(2)}s"/>
+        </svg>
+        <span class="cifra"><span><b data-v="${a.v}">${a.v}</b><small>%</small></span></span>
+      </span>
+      <span class="eti">${a.eti}</span>
+    </a></li>`).join("");
+
+  // La cifra sube junto con el anillo (misma animación); sin movimiento si el usuario lo pidió
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".cifra b").forEach((el, i) => {
+      const fin = +el.dataset.v, dur = 1400, ini = performance.now() + i * 120;
+      const paso = t => {
+        const p = Math.min(Math.max((t - ini) / dur, 0), 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(fin * e);
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      el.textContent = "0";
+      requestAnimationFrame(paso);
+    });
+  }
+
+  /* ---------- Las 3 sedes con peor resultado combinado ---------- */
+  const IND = [
+    {k: "emo", n: "Salud", i: ICO.salud, meta: 85},
+    {k: "cap", n: "Formación", i: ICO.formacion, meta: 70},
+    {k: "cal", n: "Calidad", i: ICO.calidad, meta: 85}
+  ];
+  const peores = [...S].sort((a, b) => (a.emo + a.cap + a.cal) - (b.emo + b.cap + b.cal)).slice(0, 3);
+  $("sedes").innerHTML = peores.map(s => `
+    <li class="sede">
+      <div class="tope"><h3>${s.ciudad}</h3><span class="trab">${nf.format(s.trab)} trabajadores</span></div>
+      <ul class="ind">${IND.map(x => {
+        const bajo = s[x.k] < x.meta;
+        return `<li class="${bajo ? "bajo" : ""}" aria-label="${x.n}: ${s[x.k]} %${bajo ? `, bajo la meta de ${x.meta} %` : ""}">
+          <span class="n">${bajo ? ICO.alerta : x.i}${x.n}</span><span class="v">${s[x.k]} %</span></li>`;
+      }).join("")}</ul>
+    </li>`).join("");
+
+  /* ---------- Franja final ---------- */
+  $("franja").innerHTML =
+    `<span>${ICO.factura}<b>$${nf.format(Math.round(P.facturacion.valor2026 / 1e6))} millones</b> facturados en 2026</span>
+     <span>${ICO.personas}<b>${nf.format(P.cliente.trabajadores)}</b> trabajadores</span>`;
+})();
+</script>
+<script src="../js/escenas.js"></script>
+<script src="../js/aurea-widget.js"></script>
+</body>
+</html>

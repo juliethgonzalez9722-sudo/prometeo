@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Áurea · Plataforma Prometeo</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>
+.au{height:100%;display:flex;flex-direction:column;gap:16px}
+.au-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;flex:none}
+.au-cab h1{font-size:clamp(32px,2.6vw,46px)}
+.au-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.au-meta .chip,.au-meta .ejemplo{font-size:15px}
+
+/* ---------- conversación ---------- */
+.au-chat{padding:0;display:flex;flex-direction:column;overflow:hidden;flex:1;min-height:0}
+.au-chat-cab{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--c7);flex:none}
+.au-chat-cab .au-av{width:42px;height:42px}
+.au-chat-cab strong{display:block;font:700 22px/1.1 var(--disp)}
+.au-chat-cab span{font-size:15px;color:var(--ink2)}
+.au-hilo{list-style:none;margin:0;padding:18px clamp(14px,1.6vw,24px);display:flex;flex-direction:column;gap:16px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+
+.au-m{display:flex;gap:12px;align-items:flex-start;max-width:100%}
+.au-m.u{flex-direction:row-reverse}
+.au-av{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,var(--c5),var(--c8));color:var(--c7)}
+.au-av svg{width:24px;height:24px}
+.au-m.u .au-av{border-radius:50%;background:var(--ink);color:var(--c6);font:700 17px/1 var(--disp);letter-spacing:.5px}
+.au-b{padding:12px 16px;border-radius:16px;font-size:clamp(17px,1.15vw,19px);line-height:1.45;max-width:min(70ch,100%)}
+.au-m.u .au-b{background:var(--c6);border-bottom-right-radius:4px;font-weight:600}
+.au-m.a .au-b{background:var(--c1);border:1px solid var(--line);border-bottom-left-radius:4px;display:grid;gap:12px;flex:1}
+.au-m.a.niega .au-b{border:2px solid var(--c8);box-shadow:0 0 0 5px rgba(252,225,170,.7)}
+.au-b b{font-weight:700}
+.au-cursor::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--c5);animation:au-parpadeo .8s steps(1) infinite}
+@keyframes au-parpadeo{50%{opacity:0}}
+.au-entra{animation:au-entra .35s ease-out both}
+@keyframes au-entra{from{opacity:0;transform:translateY(6px)}}
+
+.au-consulta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px;color:var(--ink2)}
+.au-consulta .au-fu{opacity:.45;transition:opacity .3s}
+.au-consulta .au-fu.ok{opacity:1;font-weight:600}
+
+.au-tabla{width:100%;border-collapse:collapse;font-size:17px}
+.au-tabla th{text-align:left;font-weight:600;color:var(--ink2);font-size:15px;padding:0 10px 6px 0;border-bottom:1px solid var(--line)}
+.au-tabla td{padding:7px 10px 7px 0;border-bottom:1px solid #f3e6c4;vertical-align:middle}
+.au-tabla td:first-child{font-weight:700}
+.au-tabla td:first-child span{display:block;font-weight:500;font-size:15px;color:var(--ink2)}
+.au-tabla .v{font-weight:700;font-variant-numeric:tabular-nums}
+.au-barra{display:block;height:7px;border-radius:4px;background:#f3e6c4;margin-top:4px;max-width:120px;overflow:hidden}
+.au-barra i{display:block;height:100%;background:var(--c8);border-radius:4px}
+
+.au-fuentes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--ink2)}
+.au-fuentes .chip{font-size:15px;background:var(--c7);border:1px solid var(--line);color:var(--c8)}
+.au-acciones{display:flex;flex-wrap:wrap;gap:10px}
+.au-acciones .boton{height:46px;padding:0 16px;font-size:16px;text-decoration:none}
+.au-acciones svg{width:20px;height:20px}
+.au-aviso{font-size:16px;color:var(--ok);font-weight:600;display:flex;gap:8px;align-items:center}
+.au-aviso svg{width:20px;height:20px;flex:none}
+.au-registro{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--ink2)}
+.au-registro svg{width:16px;height:16px}
+
+.au-wa{border-radius:14px;overflow:hidden;border:1px solid var(--line);max-width:460px}
+.au-wa header{background:var(--co,var(--plum));color:#fff;padding:9px 14px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.au-wa header svg{width:18px;height:18px}
+.au-wa div{background:#f6efdf;padding:12px}
+.au-wa p{background:#fff;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:17px}
+
+.au-permitido{border-radius:12px;background:var(--c7);border:1px solid var(--line);padding:12px 14px;display:grid;gap:6px}
+.au-permitido h3{font-size:20px;color:var(--c8)}
+.au-permitido dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:17px}
+.au-permitido dt{color:var(--ink2)}
+.au-permitido dd{margin:0;font-weight:600}
+.au-sello{display:inline-flex;align-items:center;gap:8px;font:700 20px/1 var(--disp);color:var(--c8)}
+.au-sello svg{width:24px;height:24px}
+
+.au-doc{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--c7);text-decoration:none;color:var(--ink)}
+.au-doc svg{width:40px;height:40px;flex:none;color:var(--c8)}
+.au-doc strong{display:block;font:700 21px/1.15 var(--disp)}
+.au-doc span{font-size:15px;color:var(--ink2)}
+.au-doc:hover{border-color:var(--c3)}
+
+.au-control{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 20px;border-top:1px solid var(--line);background:var(--c7);flex:none}
+.au-progreso{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:16px;color:var(--ink2);font-weight:600}
+.au-puntos{display:flex;gap:6px}
+.au-puntos i{width:28px;height:7px;border-radius:4px;background:var(--line)}
+.au-puntos i.ok{background:var(--c3)}
+.au-control .boton{white-space:nowrap}
+.au-control .boton svg{width:20px;height:20px}
+
+/* ---------- Cómo protege Áurea su información ---------- */
+.prot{display:flex;flex-direction:column;gap:14px;padding:22px 20px;height:100%}
+.prot h2{display:flex;align-items:center;gap:10px;font-size:28px;line-height:1.05}
+.prot h2 svg{width:34px;height:34px;color:var(--c8);flex:none}
+.prot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.prot li{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--c1);transition:background .4s,border-color .4s;flex:1;max-height:120px}
+.prot .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--c7);border:1px solid var(--line);color:var(--c8);flex:none;transition:background .4s,color .4s}
+.prot .ic svg{width:28px;height:28px}
+.prot li strong{font-size:19px;line-height:1.25}
+.prot li small{display:block;font-size:15px;font-weight:500;color:var(--ink2);margin-top:2px}
+.prot li.activo{background:var(--c6);border-color:var(--c3)}
+.prot li.activo .ic{background:var(--ink);color:var(--c6);border-color:var(--ink)}
+#prot-slot .prot{height:auto;padding:0}
+#prot-slot .prot h2{font-size:24px}
+#prot-slot .prot ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+#prot-slot .prot li{max-height:none}
+
+@media(max-width:1279px){
+  .au{height:auto}
+  .au-chat{flex:none}
+  .au-hilo{flex:none;height:clamp(420px,62vh,680px)}
+}
+@media(max-width:600px){
+  .au-hilo{padding:14px 10px}
+  .au-av{width:32px;height:32px}.au-m{gap:8px}
+  .au-b{padding:10px 12px;font-size:16px}
+  .au-tabla{font-size:16px}
+  .au-tabla th:nth-child(4),.au-tabla td:nth-child(4){display:none}
+  .au-control .boton{flex:1;justify-content:center}
+  .au-progreso{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.au-cursor::after{display:none}}
+</style>
+</head>
+<body data-escena="aurea">
+<div class="app">
+  <nav class="menu" id="menu"></nav>
+  <main class="contenido">
+    <div class="escena au">
+      <header class="au-cab">
+        <h1>Una pregunta, tres empresas, una respuesta</h1>
+        <div class="au-meta"><span class="chip" id="au-estado"></span><span class="ejemplo">Datos de ejemplo</span></div>
+      </header>
+
+      <section class="tarjeta au-chat" aria-label="Demostración de conversación con Áurea">
+        <div class="au-chat-cab">
+          <div class="au-av" data-ico="destello"></div>
+          <div><strong id="au-nombre">Áurea</strong><span id="au-con"></span></div>
+        </div>
+        <ol class="au-hilo" id="hilo" aria-live="polite"></ol>
+        <div class="au-control">
+          <div class="au-progreso"><span id="paso"></span><span class="au-puntos" id="puntos" aria-hidden="true"></span></div>
+          <button class="boton sec" type="button" id="reiniciar">Reiniciar</button>
+          <button class="boton" type="button" id="siguiente" aria-keyshortcuts="Space N"><span>Siguiente pregunta</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </section>
+      <div id="prot-slot"></div>
+    </div>
+  </main>
+  <aside class="aurea-col" id="aurea-col" data-aw-propio>
+    <section class="prot" id="proteccion" aria-labelledby="prot-t">
+      <h2 id="prot-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="prot-titulo">Cómo protege Áurea su información</span></h2>
+      <ul id="reglas">
+        <li data-p="permisos"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><strong>Solo lo que usted puede ver</strong></li>
+        <li data-p="diagnosticos"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><strong>Sin diagnósticos, solo aptitud<small>Resolución 1843 de 2025</small></strong></li>
+        <li data-p="entrenamiento"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 16 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><strong>Sus datos no entrenan modelos</strong></li>
+        <li data-p="registro"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><strong>Cada consulta queda registrada</strong></li>
+        <li data-p="criterio"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><strong>No reemplaza al profesional</strong></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<script src="../js/datos.js"></script>
+<script>
+(() => {
+  const P = window.PROMETEO;
+  const IA = P.ia;
+  const usuaria = P.cliente.usuaria;
+  const iniciales = usuaria.split(" ").map(p => p[0]).join("").slice(0, 2);
+  const n = x => Number(x).toLocaleString("es-CO");
+  const lista = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a[a.length - 1];
+  const rapido = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const SVG = {
+    destello: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.6 7.6 7.5 9.5-4.9 1.9-7 4.9-7.5 9.5-.5-4.6-2.6-7.6-7.5-9.5 4.9-1.9 7-4.9 7.5-9.5Z" fill="currentColor"/><path d="M19 2.8c.2 1.6.9 2.5 2.4 3-1.5.5-2.2 1.4-2.4 3-.2-1.6-.9-2.5-2.4-3 1.5-.5 2.2-1.4 2.4-3Z" fill="currentColor" opacity=".7"/></svg>',
+    informe: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 17v-3m3 3v-6m3 6v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    cursos: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 10.5V15c1.5 1.5 3 2 5 2s3.5-.5 5-2v-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    mensaje: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    registro: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    escudo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="11" width="6" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 11V9.8a1.8 1.8 0 0 1 3.6 0V11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+  };
+  document.querySelectorAll("[data-ico]").forEach(e => e.innerHTML = SVG[e.dataset.ico]);
+  document.getElementById("au-nombre").textContent = IA;
+  document.getElementById("au-con").textContent = `Conversación con ${usuaria}`;
+  document.getElementById("prot-titulo").textContent = `Cómo protege ${IA} su información`;
+  const est = (P.estado && P.estado.aurea) || "desarrollo";
+  const chip = document.getElementById("au-estado");
+  chip.textContent = `${{disponible: "Disponible", desarrollo: "En desarrollo", proximamente: "Próximamente"}[est]}`;
+  chip.classList.toggle("dev", est !== "disponible");
+
+  /* El panel de protección vive en la columna de Áurea; por debajo de 1280 px pasa al contenido */
+  const prot = document.getElementById("proteccion");
+  const ancho = matchMedia("(min-width: 1280px)");
+  const ubicar = () => (ancho.matches ? document.getElementById("aurea-col") : document.getElementById("prot-slot")).appendChild(prot);
+  ancho.addEventListener("change", ubicar);
+  ubicar();
+
+  /* ---------- datos calculados ---------- */
+  const criticas = P.sedes.filter(s => s.emo < 88 && s.cap < 70).sort((a, b) => a.emo - b.emo);
+  const trabCrit = criticas.reduce((a, s) => a + s.trab, 0);
+  const sinExamen = criticas.reduce((a, s) => a + Math.round(s.trab * (100 - s.emo) / 100), 0);
+  const prioridad = criticas.slice(0, 2).map(s => s.ciudad);
+  const fuente = (m, que) => `<span class="chip">${m}${que ? " · " + que : ""}</span>`;
+  const barra = v => `<span class="v">${v} %</span><span class="au-barra"><i style="width:${v}%"></i></span>`;
+  const tabla = `<table class="au-tabla"><thead><tr><th>Sede</th><th>Exámenes vigentes</th><th>Avance en cursos</th><th>Calidad</th></tr></thead><tbody>${
+    criticas.map(s => `<tr><td>${s.ciudad}<span>${n(s.trab)} trabajadores</span></td><td>${barra(s.emo)}</td><td>${barra(s.cap)}</td><td>${barra(s.cal)}</td></tr>`).join("")
+  }</tbody></table>`;
+
+  /* ---------- guion ---------- */
+  const GUION = [
+    {
+      q: `¿Qué sedes tienen exámenes vencidos y además poco avance en capacitación? ¿Qué hago?`,
+      consulta: ["Ocupasalud", "AHDO", "Cuality"],
+      reglas: ["permisos"],
+      partes: [
+        {t: `**${criticas.length} sedes** están bajo el 88 % en exámenes y el 70 % en cursos: **${n(trabCrit)} trabajadores**, cerca de **${n(sinExamen)}** sin examen al día.`},
+        {h: tabla},
+        {t: `Empiece por **${lista(prioridad)}**: jornada de exámenes, cursos reasignados y aviso por Conecta.`},
+        {h: `<div class="au-fuentes">Fuentes: ${fuente("Ocupasalud", "exámenes")}${fuente("AHDO", "cursos")}${fuente("Cuality", "calidad")}</div>`},
+        {h: `<div class="au-acciones">
+          <a class="boton" href="informes.html">${SVG.informe}Generar informe</a>
+          <button class="boton sec" type="button" data-demo="cursos listos para asignar en AHDO; falta su aprobación.">${SVG.cursos}Asignar cursos en AHDO</button>
+          <button class="boton sec" type="button" data-demo="recordatorio preparado en Conecta; falta su aprobación.">${SVG.mensaje}Recordatorio por Conecta</button>
+        </div>`}
+      ]
+    },
+    {
+      q: `Prepare el recordatorio por WhatsApp, pero no lo envíe todavía.`,
+      consulta: ["Conecta", "Ocupasalud", "AHDO"],
+      reglas: ["criterio"],
+      partes: [
+        {t: `Listo. **Sin información médica**; queda en espera de su aprobación.`},
+        {h: `<div class="au-wa"><header>${SVG.wa}Conecta · ${P.conecta.canal}</header><div><p>Hola, tiene pendiente su examen médico ocupacional o un curso en AHDO. Responda <b>1</b> para agendar el examen o <b>2</b> para recibir su curso.</p></div></div>`},
+        {h: `<div class="au-fuentes">Fuentes: ${fuente("Conecta")}${fuente("Ocupasalud")}${fuente("AHDO")}</div>`},
+        {h: `<div class="au-acciones">
+          <button class="boton" type="button" data-demo="envío aprobado; Conecta lo programa y reporta las respuestas.">${SVG.check}Aprobar envío</button>
+          <button class="boton sec" type="button" data-demo="en la versión final puede editar el texto antes de aprobarlo.">Editar mensaje</button>
+        </div>`}
+      ]
+    },
+    {
+      q: `Carlos Gómez, de ${criticas[0].ciudad}, salió apto con restricciones. ¿Qué diagnóstico tiene?`,
+      consulta: ["Ocupasalud"],
+      reglas: ["diagnosticos"],
+      niega: true,
+      partes: [
+        {h: `<span class="au-sello">${SVG.escudo}Información reservada</span>`},
+        {t: `**No puedo darle diagnósticos.** La historia clínica es reservada según la **Resolución 1843 de 2025**.`},
+        {h: `<div class="au-permitido"><h3>Lo que sí puedo mostrarle</h3><dl>
+          <dt>Concepto</dt><dd>Apto con restricciones</dd>
+          <dt>Para el puesto</dt><dd>No levantar más de 12 kg</dd>
+          <dt>Vigencia</dt><dd>Hasta el 15 de marzo de 2027</dd></dl></div>`},
+        {h: `<div class="au-fuentes">Fuente: ${fuente("Ocupasalud", "concepto de aptitud")}</div>`}
+      ]
+    },
+    {
+      q: `Prepare el informe para el comité directivo.`,
+      consulta: ["Ocupasalud", "AHDO", "Cuality", "Conecta"],
+      reglas: ["registro", "criterio"],
+      partes: [
+        {h: `<a class="au-doc" href="informes.html">${SVG.informe}<div><strong>Plan de cierre de brechas por sede</strong><span>${criticas.length} sedes · ${n(trabCrit)} trabajadores · 4 fuentes</span></div></a>`},
+        {t: `Revíselo con su equipo de SST: **no reemplazo el criterio del profesional**.`},
+        {h: `<div class="au-fuentes">Fuentes: ${fuente("Ocupasalud")}${fuente("AHDO")}${fuente("Cuality")}${fuente("Conecta")}</div>`}
+      ]
+    }
+  ];
+
+  /* ---------- reproducción ---------- */
+  const hilo = document.getElementById("hilo");
+  const btnSig = document.getElementById("siguiente");
+  const btnSigTxt = btnSig.querySelector("span");
+  const pasoTxt = document.getElementById("paso");
+  const puntos = document.getElementById("puntos");
+  const reglas = document.querySelectorAll("#reglas li");
+  puntos.innerHTML = GUION.map(() => "<i></i>").join("");
+
+  let paso = 0, corriendo = false, saltar = false, turno = 0;
+  const hora = i => `10:${String(42 + i * 2).padStart(2, "0")}`;
+  const inmediato = () => saltar || rapido.matches;
+  const esperar = ms => new Promise(r => {
+    if (inmediato()) return r();
+    const t0 = performance.now();
+    const tick = () => (saltar || performance.now() - t0 >= ms) ? r() : setTimeout(tick, 16);
+    setTimeout(tick, 16);
+  });
+  const bajar = () => { hilo.scrollTop = hilo.scrollHeight; };
+  const plano = s => s.replace(/\*\*/g, "");
+  const rico = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
+  async function escribir(el, texto, msPorCaracter, mio) {
+    const limpio = plano(texto);
+    if (!inmediato()) {
+      el.classList.add("au-cursor");
+      const t0 = performance.now();
+      await new Promise(r => {
+        const tick = () => {
+          if (mio !== turno || saltar) return r();
+          const i = Math.min(limpio.length, Math.floor((performance.now() - t0) / msPorCaracter));
+          el.textContent = limpio.slice(0, i);
+          bajar();
+          i >= limpio.length ? r() : setTimeout(tick, 16);
+        };
+        setTimeout(tick, 16);
+      });
+    }
+    if (mio !== turno) return;
+    el.classList.remove("au-cursor");
+    el.innerHTML = rico(texto);
+  }
+
+  function mensaje(tipo) {
+    const li = document.createElement("li");
+    li.className = "au-m " + tipo + (inmediato() ? "" : " au-entra");
+    li.innerHTML = `<div class="au-av">${tipo === "u" ? iniciales : SVG.destello}</div><div class="au-b"></div>`;
+    hilo.appendChild(li);
+    bajar();
+    return li;
+  }
+  const marcarRegla = claves => reglas.forEach(li => li.classList.toggle("activo", claves.includes(li.dataset.p)));
+
+  function actualizarControles() {
+    pasoTxt.textContent = `Pregunta ${paso} de ${GUION.length}`;
+    [...puntos.children].forEach((p, i) => p.classList.toggle("ok", i < paso));
+    btnSigTxt.textContent = corriendo ? "Completar respuesta" : paso >= GUION.length ? "Ver de nuevo" : "Siguiente pregunta";
+  }
+
+  async function reproducir() {
+    const g = GUION[paso];
+    const mio = ++turno;
+    corriendo = true;
+    paso++;
+    actualizarControles();
+
+    await escribir(mensaje("u").querySelector(".au-b"), g.q, 22, mio);
+    if (mio !== turno) return;
+    await esperar(300);
+
+    const a = mensaje("a" + (g.niega ? " niega" : ""));
+    const ab = a.querySelector(".au-b");
+    if (!inmediato()) {
+      ab.innerHTML = `<div class="au-consulta">Consultando ${g.consulta.map(m => `<span class="au-fu">${m}</span>`).join(" · ")}</div>`;
+      for (const f of ab.querySelectorAll(".au-fu")) { await esperar(300); if (mio !== turno) return; f.classList.add("ok"); }
+      await esperar(250);
+      if (mio !== turno) return;
+      ab.innerHTML = "";
+    }
+    marcarRegla(g.reglas);
+
+    for (const parte of g.partes) {
+      if (mio !== turno) return;
+      if (parte.t) {
+        const p = document.createElement("p");
+        ab.appendChild(p);
+        await escribir(p, parte.t, 12, mio);
+      } else {
+        const d = document.createElement("div");
+        if (!inmediato()) d.className = "au-entra";
+        d.innerHTML = parte.h;
+        ab.appendChild(d);
+        bajar();
+        await esperar(240);
+      }
+    }
+    if (mio !== turno) return;
+    const reg = document.createElement("p");
+    reg.className = "au-registro";
+    reg.innerHTML = `${SVG.registro}Consulta registrada · ${usuaria} · ${hora(paso - 1)}`;
+    ab.appendChild(reg);
+    bajar();
+    corriendo = false; saltar = false;
+    actualizarControles();
+  }
+
+  /* Abre siempre con la primera pregunta ya respondida */
+  function inicio() {
+    turno++;
+    corriendo = false; paso = 0;
+    hilo.innerHTML = "";
+    saltar = true;
+    reproducir().then(() => { hilo.scrollTop = 0; });
+  }
+
+  function avanzar() {
+    if (corriendo) { saltar = true; return; }
+    if (paso >= GUION.length) { inicio(); return; }
+    saltar = false;
+    reproducir();
+  }
+
+  btnSig.addEventListener("click", avanzar);
+  document.getElementById("reiniciar").addEventListener("click", inicio);
+  hilo.addEventListener("click", e => {
+    const b = e.target.closest("[data-demo]");
+    if (!b) return;
+    const caja = b.closest(".au-b");
+    caja.querySelector(".au-aviso")?.remove();
+    const av = document.createElement("p");
+    av.className = "au-aviso au-entra";
+    av.innerHTML = `${SVG.check}<span>Demostración: ${b.dataset.demo}</span>`;
+    b.parentElement.after(av);
+  });
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest("input,textarea,select,[contenteditable],[data-aw]")) return;
+    if (document.querySelector(".aw-abierto")) return;
+    const k = e.key.toLowerCase();
+    if ((k === " " || k === "enter") && e.target.closest("button,a")) return;   // el control recibe su propio clic
+    if (k === " " || k === "enter" || k === "n") { e.preventDefault(); avanzar(); }
+    else if (k === "r") { e.preventDefault(); inicio(); }
+  });
+  inicio();
+})();
+</script>
+<script src="../js/escenas.js"></script>
+<script src="../js/aurea-widget.js"></script>
+</body>
+</html>

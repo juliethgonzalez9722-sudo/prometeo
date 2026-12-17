@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitaciones, AHDO · Plataforma Prometeo</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="empresas.css">
+<style>
+.ah{--m:var(--ah);--m2:var(--ah2);--suave:#efeafd;--borde:#e3dcf5}
+.ah .banda{background:linear-gradient(100deg,#3d1f9a 0%,var(--ah) 40%,var(--ah2) 100%);display:flex;align-items:center;gap:clamp(16px,2vw,28px);flex-wrap:wrap;padding-block:20px}
+.ah .banda .placa{width:clamp(150px,13vw,200px)}
+.ah .banda .placa img{max-height:58px}
+.cab-ah{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+
+/* Cuerpo: anillo | sedes */
+.cuerpo-ah{flex:1;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:14px;min-height:0}
+.ah .lienzo{display:flex;flex-direction:column;min-height:0;border-color:var(--borde)}
+.ah .lienzo h2{color:var(--ink)}
+
+/* Protagonista: anillo */
+.anillo-caja{align-items:center;justify-content:space-between;gap:12px;text-align:center}
+.anillo{position:relative;width:min(100%,250px);aspect-ratio:1}
+.anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anillo .base{stroke:var(--suave)}
+.anillo .arco{stroke:url(#g-ah);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1)}
+.anillo .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.anillo .pct{font:700 clamp(64px,5.4vw,88px)/1 var(--disp);color:var(--ah);font-variant-numeric:tabular-nums}
+.anillo .pct small{font-size:.45em}
+.anillo .que{font-size:18px;font-weight:600;color:var(--ink);line-height:1.2;max-width:9em}
+.dos{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos li{background:var(--suave);border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.dos b{font:700 clamp(34px,2.6vw,42px)/1 var(--disp);color:var(--ah);font-variant-numeric:tabular-nums}
+.dos span{font-size:16px;font-weight:600;color:var(--ink2)}
+
+/* Protagonista: avance por sede */
+.sedes-caja{gap:12px}
+.sedes-cab{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.leyenda{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--bad)}
+.leyenda svg,.sede svg{width:18px;height:18px;flex:none}
+.sedes{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4px;position:relative}
+.sede{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.4em;align-items:center;gap:12px;font-size:18px;line-height:1.2}
+.sede .nom{display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sede .pista{position:relative;height:16px;border-radius:99px;background:var(--suave)}
+.sede .relleno{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ah),var(--ah2))}
+.sede .meta{position:absolute;top:-4px;bottom:-4px;left:70%;border-left:2px dashed #b9acd9}
+.sede b{text-align:right;font:700 22px/1 var(--disp);font-variant-numeric:tabular-nums;color:var(--ink)}
+.sede.baja .nom,.sede.baja b{color:var(--bad)}
+.sede.baja .relleno{background:var(--bad)}
+
+/* Pie compacto */
+.pie-ah{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.pie-ah .lienzo{padding:14px 18px;gap:10px}
+.pie-ah h3{font-size:22px;color:var(--ink)}
+.pastillas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pastillas li{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:var(--suave);color:#3d1f9a;font-size:16px;font-weight:600;line-height:1.25}
+.pastillas svg{width:18px;height:18px;flex:none;color:var(--ah)}
+.cert{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cert li{display:flex;flex-direction:column;gap:2px}
+.cert b{font:700 clamp(34px,2.6vw,42px)/1 var(--disp);color:var(--ah);font-variant-numeric:tabular-nums}
+.cert span{font-size:16px;line-height:1.25;color:var(--ink2)}
+
+@media (prefers-reduced-motion:reduce){.anillo .arco{transition:none}}
+@media (max-width:1100px){.cuerpo-ah,.pie-ah{grid-template-columns:minmax(0,1fr)}.anillo{width:min(100%,220px)}}
+@media (max-width:700px){
+  .sede{grid-template-columns:6.4em minmax(0,1fr) 2.8em;gap:8px;font-size:16px}
+  .sede b{font-size:19px}
+  .sedes{gap:10px}
+}
+</style>
+</head>
+<body data-escena="ahdo">
+<div class="app">
+<nav class="menu" id="menu"></nav>
+<main class="contenido">
+<div class="esc ah">
+  <header class="banda">
+    <span class="placa"><img src="../logos/ahdo.webp" alt="AHDO" width="591" height="220"></span>
+    <div class="cab-ah">
+      <h1>Más de <span id="h-catalogo"></span> cursos gratuitos</h1>
+      <span class="chip claro" id="estado"></span>
+    </div>
+  </header>
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs><linearGradient id="g-ah" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b35c9"/><stop offset="1" stop-color="#0a7fb5"/></linearGradient></defs>
+  </svg>
+
+  <div class="cuerpo-ah">
+    <section class="lienzo anillo-caja" aria-labelledby="t-av">
+      <h2 id="t-av">Avance de su equipo</h2>
+      <div class="anillo" id="anillo">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="base" cx="60" cy="60" r="52" fill="none" stroke-width="12"/>
+          <circle class="arco" id="arco" cx="60" cy="60" r="52" fill="none" stroke-width="12"/>
+        </svg>
+        <div class="centro"><span class="pct" id="pct"></span><span class="que">de los cursos completados</span></div>
+      </div>
+      <ul class="dos" id="dos"></ul>
+    </section>
+
+    <section class="lienzo sedes-caja" aria-labelledby="t-sedes">
+      <div class="sedes-cab">
+        <h2 id="t-sedes">Avance por sede</h2>
+        <span class="leyenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>Bajo 70 %</span>
+      </div>
+      <ul class="sedes" id="sedes"></ul>
+    </section>
+  </div>
+
+  <div class="pie-ah">
+    <section class="lienzo" aria-labelledby="t-top">
+      <h3 id="t-top">Más tomados</h3>
+      <ul class="pastillas" id="top"></ul>
+    </section>
+    <section class="lienzo" aria-labelledby="t-cert">
+      <h3 id="t-cert">Doble certificación</h3>
+      <ul class="cert" id="cert"></ul>
+    </section>
+  </div>
+
+  <p class="ejemplo">Cursos reales de AHDO · cifras de ejemplo</p>
+</div>
+</main>
+<aside class="aurea-col" id="aurea-col"></aside>
+</div>
+
+<script src="../js/datos.js"></script>
+<script>
+{
+  const P = window.PROMETEO, A = P.ahdo, n = v => v.toLocaleString("es-CO");
+  const $ = id => document.getElementById(id);
+  const estados = {disponible:"Disponible", desarrollo:"En desarrollo", proximamente:"Próximamente"};
+  $("estado").textContent = estados[P.estado.ahdo];
+  $("h-catalogo").textContent = n(A.catalogo);
+
+  /* Anillo: única animación de la escena */
+  const C = 2 * Math.PI * 52, arco = $("arco");
+  arco.style.strokeDasharray = C;
+  arco.style.strokeDashoffset = C;
+  $("pct").innerHTML = `${A.completadas}<small> %</small>`;
+  $("anillo").setAttribute("role", "img");
+  $("anillo").setAttribute("aria-label", `${A.completadas} % de los cursos completados`);
+  arco.getBoundingClientRect();
+  requestAnimationFrame(() => requestAnimationFrame(() => { arco.style.strokeDashoffset = C * (1 - A.completadas / 100); }));
+
+  $("dos").innerHTML = [[n(A.inscripciones), "inscripciones"], [n(A.horas), "horas"]]
+    .map(([v, t]) => `<li><b>${v}</b><span>${t}</span></li>`).join("");
+
+  /* Avance por sede, de mayor a menor */
+  const META = 70;
+  const alerta = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>`;
+  $("sedes").innerHTML = [...P.sedes].sort((a, b) => b.cap - a.cap).map(s => {
+    const baja = s.cap < META;
+    return `<li class="sede${baja ? " baja" : ""}">
+      <span class="nom">${baja ? alerta : ""}${s.ciudad}</span>
+      <span class="pista"><span class="relleno" style="width:${s.cap}%"></span><span class="meta"></span></span>
+      <b>${s.cap} %</b></li>`;
+  }).join("");
+
+  const birrete = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>`;
+  $("top").innerHTML = A.top.slice(0, 3).map(t => `<li>${birrete}${t}</li>`).join("");
+
+  $("cert").innerHTML = [
+    [n(A.certMintrabajo), "con respaldo ante el Ministerio del Trabajo"],
+    [n(A.otrosCertificados), "otros certificados"]
+  ].map(([v, t]) => `<li><b>${v}</b><span>${t}</span></li>`).join("");
+}
+</script>
+<script src="../js/escenas.js"></script>
+<script src="../js/aurea-widget.js"></script>
+</body>
+</html>

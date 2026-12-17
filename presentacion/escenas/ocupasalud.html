@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocupasalud · Plataforma Prometeo</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="empresas.css">
+<style>
+.oc{--m:var(--oc);--m2:var(--oc2)}
+.oc .banda{padding-bottom:62px}
+.cab-oc{display:flex;align-items:center;gap:clamp(18px,2vw,30px)}
+.cab-oc .placa{width:clamp(220px,19vw,300px)}
+.cab-oc .placa img{max-height:72px}
+.cab-oc .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.oc .cifras3{margin:-54px 18px 0;position:relative}
+
+/* Recorrido del examen */
+.recorrido{display:flex;flex-direction:column;gap:14px;flex:1}
+.pasos{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
+.pasos::before,.pasos::after{content:"";position:absolute;top:27px;left:12.5%;right:12.5%;height:4px;border-radius:4px;background:color-mix(in srgb,var(--oc) 14%,#fff)}
+.pasos::after{background:linear-gradient(90deg,var(--oc),var(--oc2));transform-origin:left;animation:avanza 2.4s cubic-bezier(.5,0,.3,1) .3s both}
+@keyframes avanza{from{transform:scaleX(0)}}
+.paso{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.paso i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;border:4px solid var(--oc);color:var(--oc)}
+.paso:nth-child(n+3) i{border-color:var(--oc2);color:#21807f}
+.paso i svg{width:30px;height:30px}
+.paso b{font:700 22px/1.1 var(--disp)}
+.paso span{font-size:16px;color:var(--ink2);line-height:1.3}
+
+.detalle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px}
+.bloque{border-radius:16px;background:color-mix(in srgb,var(--oc) 5%,#fff);border:1px solid color-mix(in srgb,var(--oc) 18%,#fff);padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.bloque h3{font-size:22px;color:var(--oc)}
+.aptitud{display:flex;align-items:center;gap:18px}
+.dona{position:relative;width:clamp(118px,9vw,140px);flex:none}
+.dona svg{width:100%;display:block;transform:rotate(-90deg)}
+.dona .centro{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dona .centro b{font:700 34px/1 var(--disp);color:var(--oc)}
+.dona .centro span{font-size:15px;color:var(--ink2)}
+.leyenda{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:16px;flex:1}
+.leyenda li{display:flex;align-items:center;gap:8px}
+.leyenda i{width:14px;height:14px;border-radius:4px;flex:none}
+.leyenda b{margin-left:auto;font-variant-numeric:tabular-nums}
+
+.reserva{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;border:2px solid var(--oc)}
+.reserva p{display:flex;align-items:center;gap:12px;padding:12px 18px;font-size:17px;line-height:1.3}
+.reserva p + p{background:var(--oc);color:#fff}
+.reserva svg{width:26px;height:26px;flex:none}
+.reserva b{font-weight:700}
+
+@media (max-width:860px){
+  .cab-oc{flex-direction:column;align-items:flex-start}
+  .detalle{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .oc .cifras3{margin:-62px 10px 0}
+  .pasos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .pasos::before,.pasos::after{display:none}
+  .reserva{grid-template-columns:minmax(0,1fr)}
+  .aptitud{flex-direction:column;align-items:stretch}
+  .dona{align-self:center}
+}
+</style>
+</head>
+<body data-escena="ocupasalud">
+<div class="app">
+<nav class="menu" id="menu"></nav>
+<main class="contenido">
+<div class="esc oc">
+  <header class="banda">
+    <div class="cab-oc">
+      <span class="placa"><img src="../logos/ocupasalud.webp" alt="Ocupasalud" width="812" height="220"></span>
+      <div>
+        <h1>Cada trabajador con su examen al día</h1>
+        <div class="chips" id="acred"></div>
+      </div>
+    </div>
+  </header>
+
+  <ul class="cifras3" id="cifras" aria-label="Cifras clave de Ocupasalud"></ul>
+
+  <section class="lienzo recorrido" aria-labelledby="t-rec">
+    <h2 id="t-rec" class="sr">Recorrido del examen médico ocupacional</h2>
+    <ol class="pasos">
+      <li class="paso"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h6"/></svg></i><b>Agenda</b></li>
+      <li class="paso"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></i><b>Atención</b></li>
+      <li class="paso"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg></i><b>Concepto de aptitud</b></li>
+      <li class="paso"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></i><b>Seguimiento</b></li>
+    </ol>
+
+    <div class="detalle">
+      <div class="bloque">
+        <h3>Conceptos de aptitud</h3>
+        <div class="aptitud" id="aptitud"></div>
+      </div>
+      <div class="bloque">
+        <h3>Personas en vigilancia (SVE)</h3>
+        <ul class="barras" id="sve"></ul>
+      </div>
+    </div>
+
+    <div class="reserva">
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="var(--oc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Su empresa ve</b> el concepto de aptitud</span></p>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Reservada:</b> la historia clínica</span></p>
+    </div>
+  </section>
+
+</div>
+</main>
+<aside class="aurea-col" id="aurea-col"></aside>
+</div>
+
+<script src="../js/datos.js"></script>
+<script>
+{
+  const P = window.PROMETEO, O = P.ocupasalud, n = v => v.toLocaleString("es-CO");
+  const estados = {disponible:"Disponible", desarrollo:"En desarrollo", proximamente:"Próximamente"};
+  const escudo = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>`;
+  document.getElementById("acred").innerHTML =
+    O.acreditaciones.map(a => `<span class="chip claro">${escudo}${a}</span>`).join("") +
+    `<span class="chip claro">${estados[P.estado.ocupasalud]}</span><span class="ejemplo" id="ejemplo"></span>`;
+  document.getElementById("ejemplo").textContent = "Datos de ejemplo";
+
+  document.getElementById("cifras").innerHTML = [
+    [n(O.emoRealizados2026), "Exámenes realizados en 2026"],
+    [n(O.porVencer30dias), "Vencen en 30 días"],
+    [n(O.vencidos), "Exámenes vencidos"]
+  ].map(([d, e]) => `<li><span class="num">${d}</span><span class="rotulo">${e}</span></li>`).join("");
+
+  /* Dona de aptitud */
+  const a = O.aptitud, partes = [[a.aptos, "Aptos", "var(--oc)"], [a.conRestricciones, "Con restricciones", "var(--oc2)"], [a.aplazados, "Aplazados", "var(--bad)"]];
+  let acum = 0;
+  const arcos = partes.map(([v, , c]) => { const s = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${c}" stroke-width="7" pathLength="100" stroke-dasharray="${v} ${100 - v}" stroke-dashoffset="${-acum}"/>`; acum += v; return s; }).join("");
+  document.getElementById("aptitud").innerHTML =
+    `<div class="dona"><svg viewBox="0 0 42 42" role="img" aria-label="Aptos ${a.aptos} %, con restricciones ${a.conRestricciones} %, aplazados ${a.aplazados} %">${arcos}</svg>
+       <div class="centro"><b>${a.aptos} %</b><span>aptos</span></div></div>
+     <ul class="leyenda">${partes.map(([v, t, c]) => `<li><i style="background:${c}"></i>${t}<b>${v} %</b></li>`).join("")}</ul>`;
+
+  const max = Math.max(...O.sve.map(s => s.personas));
+  document.getElementById("sve").innerHTML = O.sve.map(s =>
+    `<li><span>${s.nombre}</span><span class="pista"><span class="relleno" style="width:${s.personas / max * 100}%"></span></span><b>${n(s.personas)}</b></li>`).join("");
+}
+</script>
+<script src="../js/escenas.js"></script>
+<script src="../js/aurea-widget.js"></script>
+</body>
+</html>
