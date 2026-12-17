@@ -1,6 +1,6 @@
 # Plataforma Prometeo: documento para continuar el proyecto
 
-Última actualización: 16 de diciembre de 2026, noche. El proyecto ya está en git (repositorio local en `D:\Claude\prometeo`, rama `master`).
+Última actualización: 16 de diciembre de 2026, noche. El proyecto está en git y en GitHub: https://github.com/juliethgonzalez9722-sudo/prometeo (rama `main`).
 **Primer paso al retomar:** léelo completo, luego `presentacion/REVISION.md`, y abre `presentacion/index.html` con un servidor local (ver "Cómo verlo").
 
 ---
@@ -50,12 +50,12 @@
 ## 3. Archivos
 
 ```
-D:\Claude\prometeo\          ← repositorio git (rama master)
+D:\Claude\prometeo\          ← repositorio git, rama main → github.com/juliethgonzalez9722-sudo/prometeo
 ├── CONTINUAR.md          ← este documento
-├── .gitignore            ← excluye .claude\ y los dos clones de GitHub vacíos
+├── README.md, LICENSE    ← portada del repositorio en GitHub
+├── .gitignore            ← excluye .claude\
 ├── .claude\launch.json   ← servidor local para el navegador de Claude (no se versiona)
 ├── Recursos\             ← logos ORIGINALES del usuario (no tocar)
-├── prometeo\, Presentacion-Prometeo\ ← clones de los repositorios de GitHub del usuario (solo LICENSE/README; no se versionan aquí)
 └── presentacion\         ← el prototipo
     ├── REVISION.md       ← reglas de diseño obligatorias y diseño actual de cada escena (LEER)
     ├── index.html        ← ingreso: usuario, verificación en dos pasos y bienvenida → escenas/panel.html
