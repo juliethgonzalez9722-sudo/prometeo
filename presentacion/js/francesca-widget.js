@@ -1,19 +1,19 @@
-/* Áurea en todas las escenas.
-   - Si existe #aurea-col y la ventana mide al menos 1280 px: panel fijo y siempre visible en esa columna.
+/* Francesca en todas las escenas.
+   - Si existe #francesca-col y la ventana mide al menos 1280 px: panel fijo y siempre visible en esa columna.
    - Si no: botón flotante que abre un panel lateral. Cambia de modo al redimensionar la ventana.
-   - Si #aurea-col tiene el atributo data-aw-propio, la escena usa esa columna para otra cosa y Áurea no se dibuja.
+   - Si #francesca-col tiene el atributo data-aw-propio, la escena usa esa columna para otra cosa y Francesca no se dibuja.
    Respuestas guionizadas según la escena (document.body.dataset.escena) y palabras clave, con cifras de window.PROMETEO.
    Sin datos.js responde con texto genérico. Estilos propios con prefijo "aw-". */
 (() => {
-  if (window.__aureaWidget) return;
-  window.__aureaWidget = true;
+  if (window.__francescaWidget) return;
+  window.__francescaWidget = true;
 
   const iniciar = () => {
-  const col = document.getElementById("aurea-col");
+  const col = document.getElementById("francesca-col");
   if (col && col.hasAttribute("data-aw-propio")) return;
 
   const P = window.PROMETEO || null;
-  const NOMBRE = (P && P.ia) || "Áurea";
+  const NOMBRE = (P && P.ia) || "Francesca";
   const n = x => Number(x).toLocaleString("es-CO");
   const mill = v => "$" + (v / 1e6).toLocaleString("es-CO", {maximumFractionDigits: 1}) + " millones";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -33,7 +33,7 @@
   const orden = k => [...sedes].sort((a, b) => a[k] - b[k]);
   const brechas = () => sedes.filter(s => s.emo < 88 && s.cap < 70).sort((a, b) => a.emo - b.emo);
   const critica = () => [...sedes].sort((a, b) => (a.emo + a.cap + a.cal) - (b.emo + b.cap + b.cal))[0];
-  const NOM_ESTADO = {ocupasalud:"Ocupasalud", ahdo:"Capacitaciones", cuality:"Cuality", conecta:"Conecta", informes:"informes", aurea:NOMBRE, panelUnificado:"dashboard unificado", facturacion:"facturación", cm:"CM", prevent:"Prevent", transfors:"Transfors", seguros:"Seguros", autoaprender:"Autoaprender"};
+  const NOM_ESTADO = {ocupasalud:"Ocupasalud", ahdo:"Capacitaciones", cuality:"Cuality", conecta:"Conecta", informes:"informes", francesca:NOMBRE, panelUnificado:"dashboard unificado", facturacion:"facturación", cm:"CM", prevent:"Prevent", transfors:"Transfors", seguros:"Seguros", autoaprender:"Autoaprender"};
   const porEstado = e => Object.keys(P.estado).filter(k => P.estado[k] === e).map(k => NOM_ESTADO[k] || k);
 
   /* ---------- respuestas (cortas: unas 25 palabras como máximo, salvo la tabla) ---------- */
@@ -126,7 +126,7 @@
     facturacion: ["pendientes", "porEmpresa", "facturas"],
     seguridad: ["seguridad", "diagnostico", "entrenamiento"],
     cierre: ["hojaRuta", "quees"],
-    aurea: ["seguridad", "entrenamiento", "resumen"]
+    francesca: ["seguridad", "entrenamiento", "resumen"]
   };
 
   /* "En esta pantalla": 1 o 2 hallazgos por escena, como cifra grande + frase corta. [tipo, cifra, texto] */
@@ -164,7 +164,7 @@
     seguridad: () => [["dato", "0", "diagnósticos visibles para la empresa"],
                       ["dato", "100 %", "de las consultas registradas"]],
     cierre: () => [["dato", String(porEstado("disponible").length), "módulos disponibles hoy"]],
-    aurea: () => [["dato", String(sedes.length), `sedes y ${n(P.cliente.trabajadores)} trabajadores en una respuesta`]]
+    francesca: () => [["dato", String(sedes.length), `sedes y ${n(P.cliente.trabajadores)} trabajadores en una respuesta`]]
   };
 
   const REGLAS = [
@@ -189,7 +189,7 @@
     [/hoy|ruta|proxim|cuando|desarrollo|disponible/, "hojaRuta"],
     [/atencion|critica|peor sede|preocup/, "sedeCritica"],
     [/resumen|general|como vamos|indicador|dashboard|panel/, "resumen"],
-    [/quien eres|que eres|aurea|hola|ayuda/, "quees"]
+    [/quien eres|que eres|francesca|hola|ayuda/, "quees"]
   ];
 
   function responder(clave, extra) {
@@ -388,7 +388,7 @@
     if (e.key === "Escape" && raiz.classList.contains("aw-abierto")) cerrar();
   });
 
-  window.AureaWidget = {abrir, cerrar, preguntar: t => { abrir(); preguntar(t, interpretar(t)); }};
+  window.FrancescaWidget = {abrir, cerrar, preguntar: t => { abrir(); preguntar(t, interpretar(t)); }};
   };
 
   document.body ? iniciar() : addEventListener("DOMContentLoaded", iniciar);

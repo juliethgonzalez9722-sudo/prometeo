@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Áurea · Plataforma Prometeo</title>
+<title>Francesca · Plataforma Prometeo</title>
 <link rel="stylesheet" href="../css/base.css">
 <style>
 .au{height:100%;display:flex;flex-direction:column;gap:16px}
@@ -86,7 +86,7 @@
 .au-control .boton{white-space:nowrap}
 .au-control .boton svg{width:20px;height:20px}
 
-/* ---------- Cómo protege Áurea su información ---------- */
+/* ---------- Cómo protege Francesca su información ---------- */
 .prot{display:flex;flex-direction:column;gap:14px;padding:22px 20px;height:100%}
 .prot h2{display:flex;align-items:center;gap:10px;font-size:28px;line-height:1.05}
 .prot h2 svg{width:34px;height:34px;color:var(--c8);flex:none}
@@ -120,7 +120,7 @@
 @media(prefers-reduced-motion:reduce){.au-cursor::after{display:none}}
 </style>
 </head>
-<body data-escena="aurea">
+<body data-escena="francesca">
 <div class="app">
   <nav class="menu" id="menu"></nav>
   <main class="contenido">
@@ -130,10 +130,10 @@
         <div class="au-meta"><span class="chip" id="au-estado"></span><span class="ejemplo">Datos de ejemplo</span></div>
       </header>
 
-      <section class="tarjeta au-chat" aria-label="Demostración de conversación con Áurea">
+      <section class="tarjeta au-chat" aria-label="Demostración de conversación con Francesca">
         <div class="au-chat-cab">
           <div class="au-av" data-ico="destello"></div>
-          <div><strong id="au-nombre">Áurea</strong><span id="au-con"></span></div>
+          <div><strong id="au-nombre">Francesca</strong><span id="au-con"></span></div>
         </div>
         <ol class="au-hilo" id="hilo" aria-live="polite"></ol>
         <div class="au-control">
@@ -145,9 +145,9 @@
       <div id="prot-slot"></div>
     </div>
   </main>
-  <aside class="aurea-col" id="aurea-col" data-aw-propio>
+  <aside class="francesca-col" id="francesca-col" data-aw-propio>
     <section class="prot" id="proteccion" aria-labelledby="prot-t">
-      <h2 id="prot-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="prot-titulo">Cómo protege Áurea su información</span></h2>
+      <h2 id="prot-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="prot-titulo">Cómo protege Francesca su información</span></h2>
       <ul id="reglas">
         <li data-p="permisos"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><strong>Solo lo que usted puede ver</strong></li>
         <li data-p="diagnosticos"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><strong>Sin diagnósticos, solo aptitud<small>Resolución 1843 de 2025</small></strong></li>
@@ -184,15 +184,15 @@
   document.getElementById("au-nombre").textContent = IA;
   document.getElementById("au-con").textContent = `Conversación con ${usuaria}`;
   document.getElementById("prot-titulo").textContent = `Cómo protege ${IA} su información`;
-  const est = (P.estado && P.estado.aurea) || "desarrollo";
+  const est = (P.estado && P.estado.francesca) || "desarrollo";
   const chip = document.getElementById("au-estado");
   chip.textContent = `${{disponible: "Disponible", desarrollo: "En desarrollo", proximamente: "Próximamente"}[est]}`;
   chip.classList.toggle("dev", est !== "disponible");
 
-  /* El panel de protección vive en la columna de Áurea; por debajo de 1280 px pasa al contenido */
+  /* El panel de protección vive en la columna de Francesca; por debajo de 1280 px pasa al contenido */
   const prot = document.getElementById("proteccion");
   const ancho = matchMedia("(min-width: 1280px)");
-  const ubicar = () => (ancho.matches ? document.getElementById("aurea-col") : document.getElementById("prot-slot")).appendChild(prot);
+  const ubicar = () => (ancho.matches ? document.getElementById("francesca-col") : document.getElementById("prot-slot")).appendChild(prot);
   ancho.addEventListener("change", ubicar);
   ubicar();
 
@@ -413,6 +413,6 @@
 })();
 </script>
 <script src="../js/escenas.js"></script>
-<script src="../js/aurea-widget.js"></script>
+<script src="../js/francesca-widget.js"></script>
 </body>
 </html>

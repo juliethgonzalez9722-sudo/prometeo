@@ -40,7 +40,7 @@ p{margin:0}
 .boton.sec{background:var(--c1);border:1.5px solid var(--c4);color:var(--c8)}
 .ejemplo{font-size:13px;color:var(--ink2)}
 
-/* ---------- Estructura de la plataforma: menú | contenido | Áurea (ver REVISION.md) ---------- */
+/* ---------- Estructura de la plataforma: menú | contenido | Francesca (ver REVISION.md) ---------- */
 :root{
   --oc:#1565b0;--oc2:#43a8a8;   /* Ocupasalud */
   --ah:#5b35c9;--ah2:#0a7fb5;   /* AHDO */
@@ -52,7 +52,7 @@ p{margin:0}
 .app{display:grid;grid-template-columns:var(--menu) minmax(0,1fr) var(--ia);height:100vh;overflow:hidden}
 .contenido{overflow-y:auto;padding:clamp(20px,2.2vw,36px);min-height:0}
 .contenido .escena{min-height:0;padding:0;max-width:none}
-.aurea-col{border-left:1px solid var(--line);background:var(--c7);min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.francesca-col{border-left:1px solid var(--line);background:var(--c7);min-height:0;overflow:hidden;display:flex;flex-direction:column}
 
 .menu{display:flex;flex-direction:column;background:var(--ink);color:#f3e6c6;min-height:0;padding:18px 12px}
 .menu-marca{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;text-decoration:none;color:var(--c6);font:700 22px/1 var(--disp);letter-spacing:.6px}
@@ -77,7 +77,7 @@ p{margin:0}
 .menu-salir svg{width:20px;height:20px}
 .menu-salir:hover{background:rgba(252,225,170,.08)}
 
-@media(max-width:1279px){.app{grid-template-columns:var(--menu) minmax(0,1fr)}.aurea-col{display:none}}
+@media(max-width:1279px){.app{grid-template-columns:var(--menu) minmax(0,1fr)}.francesca-col{display:none}}
 @media(max-width:859px){
   .app{display:block;height:auto;overflow:visible}
   .menu{position:sticky;top:0;z-index:40;flex-direction:row;align-items:center;padding:8px 10px;gap:8px}

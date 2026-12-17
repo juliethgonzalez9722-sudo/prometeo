@@ -26,7 +26,7 @@
     ["conecta",    "Conecta",          "conecta.html",    "conecta", "var(--co2)","Empresas", "Nuevo"],
     ["facturacion","Facturación",      "facturacion.html","factura", "var(--fa)", "Empresas"],
     ["informes",   "Informes",         "informes.html",   "informe", "var(--c5)", "Herramientas"],
-    ["aurea",      "Áurea",            "aurea.html",      "ia",      "var(--c5)", "Herramientas", "IA"],
+    ["francesca",      "Francesca",            "francesca.html",      "ia",      "var(--c5)", "Herramientas", "IA"],
     ["seguridad",  "Seguridad",        "seguridad.html",  "escudo",  "var(--c5)", "Confianza"],
     ["cierre",     "Hoja de ruta",     "cierre.html",     "ruta",    "var(--c5)", "Confianza"]
   ];

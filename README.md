@@ -1,6 +1,6 @@
 # Plataforma Prometeo — prototipo
 
-Prototipo visual e interactivo (HTML, CSS y JS puros, sin compilación) de la nueva Plataforma Prometeo: todas las empresas del Grupo Empresarial Prometeo en una sola plataforma, con la inteligencia artificial **Áurea** integrada. Está pensado para presentarse en un proyector 16:9.
+Prototipo visual e interactivo (HTML, CSS y JS puros, sin compilación) de la nueva Plataforma Prometeo: todas las empresas del Grupo Empresarial Prometeo en una sola plataforma, con la inteligencia artificial **Francesca** integrada. Está pensado para presentarse en un proyector 16:9.
 
 Todos los datos son **ficticios** (cliente de ejemplo: Industrias Cordillera S.A.S.).
 
@@ -17,7 +17,7 @@ Abra http://127.0.0.1:8770/ y siga el recorrido: "Usar cuenta de demostración" 
 ## Estructura
 
 - `presentacion/index.html`: ingreso con verificación en dos pasos.
-- `presentacion/escenas/`: Dashboard, Ocupasalud, Cuality, Capacitaciones (AHDO), Conecta, Facturación, Informes, Áurea, Seguridad y Hoja de ruta.
+- `presentacion/escenas/`: Dashboard, Ocupasalud, Cuality, Capacitaciones (AHDO), Conecta, Facturación, Informes, Francesca, Seguridad y Hoja de ruta.
 - `presentacion/js/datos.js`: todas las cifras de ejemplo.
 - `Recursos/`: logos originales.
 

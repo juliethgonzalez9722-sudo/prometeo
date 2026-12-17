@@ -2,7 +2,7 @@
    No editar desde una escena: si una escena necesita una cifra nueva, la calcula a partir de estas
    o la define en su propio archivo sin contradecir estas. */
 window.PROMETEO = {
-  ia: "Áurea",
+  ia: "Francesca",
   cliente: {
     nombre: "Industrias Cordillera S.A.S.",   // empresa ficticia
     usuaria: "Laura Restrepo",
@@ -112,7 +112,7 @@ window.PROMETEO = {
   /* Estado de cada capacidad para la hoja de ruta: "disponible" | "desarrollo" | "proximamente" */
   estado: {
     ocupasalud:"disponible", ahdo:"disponible", cuality:"disponible", conecta:"disponible",
-    informes:"desarrollo", aurea:"disponible", panelUnificado:"desarrollo", facturacion:"desarrollo",
+    informes:"desarrollo", francesca:"disponible", panelUnificado:"desarrollo", facturacion:"desarrollo",
     cm:"proximamente", prevent:"proximamente", transfors:"proximamente", seguros:"proximamente", autoaprender:"proximamente"
   }
 };

@@ -25,11 +25,11 @@
 | Tema | Decisión |
 |---|---|
 | Paleta | `#ffffff #fffeea #c0923e #caac70 #cd952d #fce1aa #fffddc #94622f`, más `#2b1d0e` para el texto (lo agregó Claude porque el proyector lava los tonos claros) |
-| Nombre de la IA | **Áurea**. "Dr. Miguel" se descartó porque podía causar malestar. El nombre se cambia en `js/datos.js` (`ia`) y en `index.html` (`AI_NAME`) |
+| Nombre de la IA | **Francesca** (desde el 17 de diciembre de 2026; antes se llamaba Áurea). "Dr. Miguel" se descartó porque podía causar malestar. El nombre se cambia en `js/datos.js` (`ia`) y en `index.html` (`AI_NAME`) |
 | Datos | Ficticios pero creíbles. Cliente: **Industrias Cordillera S.A.S.**, 3.860 trabajadores, 14 sedes. Usuaria: Laura Restrepo, Gerente Nacional de Talento Humano. Todo vive en `js/datos.js` |
 | Normas | La Resolución 2346 de 2007 fue **derogada por la Resolución 1843 de 2025**: usar siempre la 1843. Ley 1581 de 2012 y Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) para datos personales |
 | Seguridad | **Todo "Disponible"**: nube, cifrado, verificación en dos pasos, política de tratamiento de datos, permisos por rol y sede, registro de auditoría, clientes separados, respaldos, cierre automático de sesión, reserva de la historia clínica (Res. 1843/2025) e IA responsable |
-| Áurea | **Disponible** |
+| Francesca | **Disponible** |
 | En desarrollo | Informes, Panel o Dashboard unificado, Facturación (esta última la puso Claude; falta que el usuario la confirme) |
 | Empresas del grupo | AHDO, Ocupasalud, Cuality, CM Radiólogos & Asociados, Prevent Group, Transfors Web, Agencia de Seguros Prometeo (el logo dice eso, **no** usar la marca Seguros Bolívar), AutoAprender. **Conecta** es una innovación que ya existe y se muestra como "Nuevo" |
 | Ocupasalud | IPS de salud ocupacional con atención especializada en SST, y CRC acreditado ante ONAC |
@@ -37,7 +37,7 @@
 | Cuality | Sistemas de gestión de calidad |
 | Facturación | Generador y administrador de facturación electrónica y seguimiento |
 | Informes | Por empresa. Ocupasalud: condiciones de salud general o por servicio, cardiovascular, matriz sociodemográfica. Cuality: matriz de peligros y riesgos, manuales de funciones. AHDO: avance de los cursos asignados |
-| Menú (v2) | A la **izquierda**. Vista dividida en **tres partes: menú, contenido y Áurea**. Orden: Dashboard; Ocupasalud, Cuality (Sistemas de gestión de calidad), Capacitaciones (AHDO), Conecta, Facturación; Informes, Áurea; Seguridad, Hoja de ruta |
+| Menú (v2) | A la **izquierda**. Vista dividida en **tres partes: menú, contenido y Francesca**. Orden: Dashboard; Ocupasalud, Cuality (Sistemas de gestión de calidad), Capacitaciones (AHDO), Conecta, Facturación; Informes, Francesca; Seguridad, Hoja de ruta |
 | Ingreso (v2) | Al usuario **no le gustó** la composición de tarjetas en órbita. Pidió los logos abajo, **pequeños, a color y centrados**, y **quitar la frase "Próximamente"** |
 | Dashboard (v2) | "Panel ejecutivo" pasa a llamarse **Dashboard**, con **mucho menos texto** |
 | Empresas (v2) | Cada empresa debe ser **más representativa**, con su color de marca y su pieza protagonista |
@@ -59,15 +59,15 @@ D:\Claude\prometeo\          ← repositorio git, rama main → github.com/julie
 └── presentacion\         ← el prototipo
     ├── REVISION.md       ← reglas de diseño obligatorias y diseño actual de cada escena (LEER)
     ├── index.html        ← ingreso: usuario, verificación en dos pasos y bienvenida → escenas/panel.html
-    ├── css\base.css      ← paleta, tipografías (Barlow Condensed + Figtree), estructura .app/.menu/.contenido/.aurea-col, colores por empresa
+    ├── css\base.css      ← paleta, tipografías (Barlow Condensed + Figtree), estructura .app/.menu/.contenido/.francesca-col, colores por empresa
     ├── js\datos.js       ← TODOS los datos ficticios (window.PROMETEO) y el estado de cada módulo
     ├── js\escenas.js     ← menú lateral y navegación con las flechas del teclado
-    ├── js\aurea-widget.js← Áurea: columna fija a la derecha (≥1280 px) o botón flotante; "En esta pantalla" con cifra + frase por escena
+    ├── js\francesca-widget.js← Francesca: columna fija a la derecha (≥1280 px) o botón flotante; "En esta pantalla" con cifra + frase por escena
     ├── logos\*.webp      ← logos sin fondo y recortados
     └── escenas\
         ├── panel.html        (Dashboard: anillos por empresa, sin mapa)
         ├── ocupasalud.html, cuality.html, ahdo.html, conecta.html, facturacion.html, empresas.css
-        ├── informes.html, aurea.html
+        ├── informes.html, francesca.html
         └── seguridad.html, cierre.html (Hoja de ruta)
 ```
 
@@ -78,11 +78,11 @@ Estructura obligatoria de cada escena interna (detalle en `REVISION.md`):
 <div class="app">
   <nav class="menu" id="menu"></nav>
   <main class="contenido"> ... </main>
-  <aside class="aurea-col" id="aurea-col"></aside>
+  <aside class="francesca-col" id="francesca-col"></aside>
 </div>
 <script src="../js/datos.js"></script> <!-- script de la escena --> 
 <script src="../js/escenas.js"></script>
-<script src="../js/aurea-widget.js"></script>
+<script src="../js/francesca-widget.js"></script>
 </body>
 ```
 
@@ -95,7 +95,7 @@ Colores por empresa (en `base.css`):
 
 ## 4. Estado actual
 
-**Versión 2: terminada.** Las 11 pantallas (ingreso y 10 escenas internas) usan la estructura menú | contenido | Áurea. Todas caben sin desplazamiento a 1600×900 y 1920×1080, no se desbordan a 375 px, no tienen textos de menos de 15 px y no muestran errores de consola.
+**Versión 2: terminada.** Las 11 pantallas (ingreso y 10 escenas internas) usan la estructura menú | contenido | Francesca. Todas caben sin desplazamiento a 1600×900 y 1920×1080, no se desbordan a 375 px, no tienen textos de menos de 15 px y no muestran errores de consola.
 
 **Diseño actual por escena** (detalle en `presentacion/REVISION.md`):
 
@@ -109,7 +109,7 @@ Colores por empresa (en `base.css`):
 | Conecta | Teléfono con la conversación de WhatsApp y encuesta de clima en vivo |
 | Facturación | Factura electrónica de ejemplo y estado de cartera |
 | Informes | Selector de empresa e informe, con vista previa ya generada |
-| Áurea | Conversación de demostración paso a paso; reglas de protección en la columna derecha |
+| Francesca | Conversación de demostración paso a paso; reglas de protección en la columna derecha |
 | Seguridad | Seis capas de protección, IA responsable y registro de auditoría |
 | Hoja de ruta | Tres columnas: Disponible, En desarrollo, Próximamente |
 
@@ -119,9 +119,9 @@ Colores por empresa (en `base.css`):
 
 | Hora | Avance |
 |---|---|
-| 21:55 | Revisión de los archivos: ya usan la estructura nueva `index.html`, `aurea.html`, `cierre.html`, `cuality.html`, `ocupasalud.html`, `panel.html` y `seguridad.html` (algunos pueden estar a medio trabajar). Faltan `ahdo.html`, `conecta.html` e `informes.html`. `facturacion.html` todavía no existe. Ninguna sesión ha reportado que haya terminado. |
-| 16 dic, noche | **v2 completa**: las 11 escenas usan menú lateral + contenido + Áurea, existe `facturacion.html`, nada desborda a 1600×900 ni 1920×1080, sin errores de consola. |
-| 16 dic, noche | **Barrido visual (menos texto):** ingreso (frase corta, logos en una fila, sellos de confianza solo con título, bienvenida "14 sedes · 3.860 trabajadores · una sola vista", botón "Entrar al Dashboard"); columna de Áurea en todas las escenas (hallazgos como cifra grande + frase corta, 2 preguntas sugeridas); Dashboard sin la gráfica mensual (repetía Ocupasalud), detalle de sede más grande; Ocupasalud, Cuality, AHDO, Conecta y Facturación con títulos más cortos, sin kickers, sin "corte al…" repetido; Cuality con ícono en lugar de "Matriz al día" ×12; AHDO con selector de categoría en vez de 8 pastillas y certificados como dos cifras. Palabras en pantalla: −20 a −38 % por escena. |
+| 21:55 | Revisión de los archivos: ya usan la estructura nueva `index.html`, `francesca.html`, `cierre.html`, `cuality.html`, `ocupasalud.html`, `panel.html` y `seguridad.html` (algunos pueden estar a medio trabajar). Faltan `ahdo.html`, `conecta.html` e `informes.html`. `facturacion.html` todavía no existe. Ninguna sesión ha reportado que haya terminado. |
+| 16 dic, noche | **v2 completa**: las 11 escenas usan menú lateral + contenido + Francesca, existe `facturacion.html`, nada desborda a 1600×900 ni 1920×1080, sin errores de consola. |
+| 16 dic, noche | **Barrido visual (menos texto):** ingreso (frase corta, logos en una fila, sellos de confianza solo con título, bienvenida "14 sedes · 3.860 trabajadores · una sola vista", botón "Entrar al Dashboard"); columna de Francesca en todas las escenas (hallazgos como cifra grande + frase corta, 2 preguntas sugeridas); Dashboard sin la gráfica mensual (repetía Ocupasalud), detalle de sede más grande; Ocupasalud, Cuality, AHDO, Conecta y Facturación con títulos más cortos, sin kickers, sin "corte al…" repetido; Cuality con ícono en lugar de "Matriz al día" ×12; AHDO con selector de categoría en vez de 8 pastillas y certificados como dos cifras. Palabras en pantalla: −20 a −38 % por escena. |
 | 16 dic, noche | **Rediseño de 3 módulos** (pedido del usuario: "muy feos, mucha información"): Dashboard **sin mapa**, con 4 anillos por empresa (enlazan a cada escena), 3 sedes que requieren atención y una franja de facturado y trabajadores. Capacitaciones: "Avance de su equipo", con anillo del 72 %, barras de avance de las 14 sedes, los 3 cursos más tomados y la doble certificación; sin buscador ni catálogo. Cuality: medidor semicircular del 91 %, 3 anillos (auditorías, matrices, manuales) y aviso de matrices pendientes; sin mosaico de sedes. Verificado a 1600×900, 1920×1080 y 375 px. |
 
 ## 5. Cómo verlo
